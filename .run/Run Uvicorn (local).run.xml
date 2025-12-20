@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Run Uvicorn (local)" type="PythonConfigurationType" factoryName="Python">
+    <module name="agent-orchestrator-python-test-01" />
+    <!-- Use the project's virtual environment if available -->
+    <option name="SDK_HOME" value="$PROJECT_DIR$/.venv/bin/python" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+
+    <!-- Run as a Python module: uvicorn -->
+    <option name="SCRIPT_NAME" value="uvicorn" />
+    <option name="PARAMETERS" value="server.main:app --host $HOST --port $PORT --reload" />
+    <option name="EMULATE_TERMINAL" value="true" />
+
+    <envs>
+      <env name="HOST" value="localhost" />
+      <env name="PORT" value="5020" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

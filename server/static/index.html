@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - EY.ai AG-UI Server Agent</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/main.css?v=2" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="logo">
+            <div class="header-logo" data-header-logo="true">
+              <a href="/" aria-label="EY Logo - Home"
+                ><svg
+                  width="35px"
+                  height="30px"
+                  viewBox="0 0 24 30"
+                  version="1.1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                >
+                  <title>EY Logo</title>
+                  <path
+                    d="M4.66653 23.9281H9.98608V20.8391H4.66653V18.4113H10.5507L8.59833 15.0276H0.25415V29.7391H12.0231V26.3554H4.66653V23.9281Z"
+                    fill="#FFFFFF"
+                  ></path>
+                  <path
+                    d="M19.8556 15.0276L17.3567 19.8287L14.864 15.0276H9.9856L15.1256 23.9281V29.7391H19.5245V23.9281L24.6712 15.0276H19.8556Z"
+                    fill="#FFFFFF"
+                  ></path>
+                  <path
+                    d="M29.0832 0L0 10.6147L29.0832 5.47733V0Z"
+                    fill="#FFE600"
+                  ></path></svg
+              ></a>
+            </div>
+            <span class="app-title">EY.ai AG-UI Server Agent</span>
+          </div>
+          <div class="header-actions">
+            <div class="user-avatar">
+              <img
+                alt="User"
+                class="avatar-img"
+                src="data:image/png;base64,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"
+              />
+            </div>
+          </div>
+        </header>
+
+        <!-- Settings Content -->
+        <div class="settings-container">
+          <div class="breadcrumb">
+            <a href="/"
+              ><img
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xLjMyOTM0IDguMzM0OUMxLjE0NDEgNy45NjQ0MiAxLjI5NDI3IDcuNTEzOTIgMS42NjQ3NSA3LjMyODY3TDExLjM5NjQgMi40NjI4NEMxMS43NzY1IDIuMjcyODEgMTIuMjIzOCAyLjI3MjggMTIuNjAzOSAyLjQ2Mjg0TDIyLjMzNTYgNy4zMjg2N0MyMi43MDYxIDcuNTEzOTIgMjIuODU2MiA3Ljk2NDQyIDIyLjY3MSA4LjMzNDlDMjIuNDg1NyA4LjcwNTM5IDIyLjAzNTIgOC44NTU1NiAyMS42NjQ4IDguNjcwMzFMMTIuMDAwMiAzLjgzODAyTDIuMzM1NTcgOC42NzAzMUMxLjk2NTA5IDguODU1NTYgMS41MTQ1OSA4LjcwNTM5IDEuMzI5MzQgOC4zMzQ5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00LjAwMDE2IDEwLjI0OTVDNC40MTQzOCAxMC4yNDk1IDQuNzUwMTYgMTAuNTg1MyA0Ljc1MDE2IDEwLjk5OTVWMTguOTk5NUM0Ljc1MDE2IDE5LjY4OTggNS4zMDk4MSAyMC4yNDk1IDYuMDAwMTYgMjAuMjQ5NUgxOC4wMDAyQzE4LjY5MDUgMjAuMjQ5NSAxOS4yNTAyIDE5LjY4OTggMTkuMjUwMiAxOC45OTk1VjEwLjk5OTVDMTkuMjUwMiAxMC41ODUzIDE5LjU4NiAxMC4yNDk1IDIwLjAwMDIgMTAuMjQ5NUMyMC40MTQ0IDEwLjI0OTUgMjAuNzUwMiAxMC41ODUzIDIwLjc1MDIgMTAuOTk5NVYxOC45OTk1QzIwLjc1MDIgMjAuNTE4MyAxOS41MTg5IDIxLjc0OTUgMTguMDAwMiAyMS43NDk1SDYuMDAwMTZDNC40ODEzOCAyMS43NDk1IDMuMjUwMTYgMjAuNTE4MyAzLjI1MDE2IDE4Ljk5OTVWMTAuOTk5NUMzLjI1MDE2IDEwLjU4NTMgMy41ODU5NSAxMC4yNDk1IDQuMDAwMTYgMTAuMjQ5NVoiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo="
+                alt="Home"
+            /></a>
+            <span class="separator">›</span>
+            <a href="/">AG-UI Server Agent</a>
+            <span class="separator">›</span>
+            <span>Home</span>
+          </div>
+          <h1 class="settings-title">AG-UI Server Agent</h1>
+
+        <!-- Profile Image Section -->
+          <div class="profile-image-section">
+            <img
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format&fit=crop"
+              alt="Breathtaking sunrise above misty mountain peaks and clouds - symbolizing clarity, perspective, and natural beauty"
+              class="profile-image"
+            />
+            <button class="image-toggle">
+              <span class="toggle-dot"></span>
+            </button>
+          </div>
+
+            <!-- Tech Stack -->
+            <section class="design-section">
+                <div class="section-label">Technology</div>
+                
+                <!-- Microsoft Agent Framework Logo and Title -->
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                    <img src="/static/af-logo.png" alt="Agent Framework" style="width: 150px; ">
+                    <div>
+                        <h3 class="design-title" style="margin: 0;">Built with Python & Microsoft Agent Framework</h3>
+                        <p style="margin: 4px 0 0 0; color: #666; font-size: 14px;">A2A Protocol v0.3.0 & AG-UI Protocol Compliant Server</p>
+                    </div>
+                </div>
+                
+                <p class="design-description">
+                    Built with <strong>Python</strong> and powered by the <strong>Microsoft Agent Framework</strong>, 
+                    this server combines <strong>multi-agent workflow orchestration</strong> with <strong>AG-UI protocol streaming</strong> 
+                    for rich interactive agent experiences. It enables seamless agent-to-agent communication via the 
+                    standardized A2A protocol while providing real-time streaming chat interfaces compatible with 
+                    AG-UI clients like CopilotKit and custom web applications.
+                </p>
+                
+                <p class="design-description">
+                    <strong>Key Features:</strong>
+                    • <strong>A2A Protocol</strong> for agent-to-agent communication with long-running task support<br>
+                    • <strong>AG-UI Protocol</strong> streaming endpoint for interactive chat experiences<br>
+                    • <strong>Agent Framework Workflows</strong> with graph-based architecture for complex orchestration<br>
+                    • <strong>Real-time streaming</strong> via Server-Sent Events (SSE) for responsive user interfaces<br>
+                    • <strong>Dynamic workflow execution</strong> combining sequential, parallel, and conditional routing patterns
+                </p>
+                
+                <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: nowrap;">
+                    <a href="https://www.python.org" target="_blank" class="tech-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C8 2 6 4 6 6v2h6v1H6c-2 0-4 1-4 4s2 4 4 4h1v-2c0-2 2-4 4-4h4c2 0 3-1 3-3V6c0-2-2-4-6-4z"/>
+                            <path d="M12 22c4 0 6-2 6-4v-2h-6v-1h6c2 0 4-1 4-4s-2-4-4-4h-1v2c0 2-2 4-4 4h-4c-2 0-3 1-3 3v3c0 2 2 4 6 4z"/>
+                        </svg>
+                        Python
+                    </a>
+                    <a href="https://github.com/microsoft/agent-framework" target="_blank" class="tech-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    <a href="https://microsoft.github.io/agent-protocol/" target="_blank" class="tech-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6M1 12h6m6 0h6"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        A2A Protocol
+                    </a>
+                    <a href="https://docs.ag-ui.com/introduction" target="_blank" class="tech-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                        AG-UI Protocol
+                    </a>
+                    <a href="https://learn.microsoft.com/en-us/agent-framework/" target="_blank" class="tech-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        Documentation
+                    </a>
+                </div>
+
+            </section>
+            <br>
+
+            <!-- API Endpoints -->
+          <section class="personal-info">
+            <h2 class="section-title">API Endpoints & Documentation</h2>
+            <p class="section-description">
+              Explore the A2A protocol endpoints, agent cards, and workflow orchestration APIs.
+            </p>
+
+            <div class="form-group">
+              <div class="form-actions">
+                <a href="/api" class="btn btn-primary" style="text-decoration: none;">API Documentation</a>
+                <a href="/health" class="btn btn-secondary" style="text-decoration: none; margin-left: 10px;">Health Status</a>
+                <a href="/.well-known/agent-card.json" class="btn btn-secondary" style="text-decoration: none; margin-left: 10px;" target="_blank">A2A Agent Card</a>
+              </div>
+            </div>
+          </section>
+            <br>
+
+            <!-- AG-UI Server Agent Dashboard -->
+            <section class="personal-info">
+                <h2 class="section-title">AG-UI Server Agent Dashboard</h2>
+                <p class="section-description">
+                    Live monitoring of all subsystems and services. Updates every 30 seconds.
+                </p>
+
+                <div id="status-loading" style="text-align: center; padding: 20px;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading system status...</p>
+                </div>
+
+                <div id="status-dashboard" style="display: none;">
+                    <!-- Overall Status -->
+                    <div id="overall-status" class="status-card" style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 18px;">Overall Status</h3>
+                                <p id="status-timestamp" style="margin: 5px 0 0 0; color: #666; font-size: 12px;"></p>
+                            </div>
+                            <div id="overall-badge"></div>
+                        </div>
+                    </div>
+
+                    <!-- Subsystems Grid -->
+                    <div class="status-grid">
+                        <div id="azure-openai-card" class="subsystem-card"></div>
+                        <div id="embedding-card" class="subsystem-card"></div>
+                        <div id="database-card" class="subsystem-card"></div>
+                        <div id="workflow-card" class="subsystem-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <br>
+
+            <!-- Quick Start: Chat with Agent -->
+            <section class="personal-info">
+                <h2 class="section-title">Quick Start: Chat with Agent (AG-UI Protocol)</h2>
+                <p class="section-description">
+                    Use this curl command to send a message to the EY.ai AG-UI Server Agent via the AG-UI protocol.
+                    The agent will stream back responses in real-time using Server-Sent Events (SSE).
+                </p>
+
+                <div class="code-block-container">
+                    <div class="code-block-header">
+                        <span>Terminal Command (Streaming Chat)</span>
+                        <button class="copy-btn" onclick="copyCurlCommand()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copy-text">Copy</span>
+                        </button>
+                </div>
+                    <pre class="code-block" id="curl-command">curl -X POST http://localhost:5020/agui \
+-H "Content-Type: application/json" \
+-H "Accept: text/event-stream" \
+-d '{
+  "messages": [
+    {"role": "user", "content": "Explain quantum computing in simple terms"}
+  ],
+  "threadId": "conversation-123"
+}'</pre>
+                </div>
+
+                <div class="info-box" style="margin-top: 20px;">
+                    <strong>Response (Server-Sent Events):</strong><br>
+                    <pre style="background: #2e2e38; color: #FFE600; padding: 12px; border-radius: 4px; margin-top: 8px; font-size: 13px;">event: run_started
+data: {"threadId":"conversation-123","runId":"abc-456"}
+
+event: text_message_start
+data: {"messageId":"msg-789","role":"assistant"}
+
+event: text_message_content
+data: {"messageId":"msg-789","delta":"Quantum computing is..."}
+
+event: text_message_end
+data: {"messageId":"msg-789"}
+
+event: run_finished
+data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
+                    <strong>Note:</strong> Responses stream in real-time as the agent processes your message. Compatible with CopilotKit and other AG-UI clients.
+                </div>
+            </section>
+
+            <br>
+
+            <!-- Workflow Configuration -->
+            <section class="personal-info">
+                <h2 class="section-title">Workflow Configuration</h2>
+                <p class="section-description">
+                    Configure the EY.ai AG-UI Server Agent to run multi-agent workflows.
+                </p>
+
+                <div class="config-section">
+                    <h3 class="config-title">Required Environment Variables</h3>
+                    <p class="config-description">Configure these parameters to enable full AG-UI Server Agent functionality:</p>
+                    
+                    <div class="param-table-container">
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Required</th>
+                                    <th>Default</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Workflow Configuration -->
+                                <tr class="section-header">
+                                    <td colspan="4"><strong>Workflow Configuration</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><code>WORKFLOW_NODES</code></td>
+                                    <td><span class="badge required">Required</span></td>
+                                    <td><code>[]</code></td>
+                                    <td>JSON array defining workflow nodes. Each node represents a step in the workflow (start, agent, end).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>WORKFLOW_EDGES</code></td>
+                                    <td><span class="badge required">Required</span></td>
+                                    <td><code>[]</code></td>
+                                    <td>JSON array defining connections between nodes. Controls workflow execution flow.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>WORKFLOW_AGENT_LIST</code></td>
+                                    <td><span class="badge required">Required</span></td>
+                                    <td><code>[]</code></td>
+                                    <td>JSON array of A2A agents. Defines available agents with their URLs and capabilities.</td>
+                                </tr>
+                                
+                                <!-- Azure OpenAI Configuration -->
+                                <tr class="section-header">
+                                    <td colspan="4"><strong>Azure OpenAI Configuration</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><code>LLM_ENDPOINT</code></td>
+                                    <td><span class="badge required">Required</span></td>
+                                    <td><code>""</code></td>
+                                    <td>Azure OpenAI endpoint URL (e.g., https://your-resource.openai.azure.com/)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LLM_KEY</code></td>
+                                    <td><span class="badge required">Required</span></td>
+                                    <td><code>""</code></td>
+                                    <td>Azure OpenAI API key for authentication</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LLM_DEPLOYMENT_NAME</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>gpt-4o</code></td>
+                                    <td>Azure OpenAI deployment name</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LLM_VERSION</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>2024-02-01</code></td>
+                                    <td>Azure OpenAI API version</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LLM_MODEL</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>gpt-4</code></td>
+                                    <td>Azure OpenAI model name</td>
+                                </tr>
+                                
+                                <!-- Embedding Service Configuration -->
+                                <tr class="section-header">
+                                    <td colspan="4"><strong>Embedding Service Configuration</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMBEDDING_BASE_URL</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>""</code></td>
+                                    <td>Base URL for embedding service</td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMBEDDING_API_KEY</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>""</code></td>
+                                    <td>API key for embedding service authentication</td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMBEDDING_PROVIDER</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>azure</code></td>
+                                    <td>Embedding provider (azure, openai, etc.)</td>
+                                </tr>
+                                
+                                <!-- Database Configuration -->
+                                <tr class="section-header">
+                                    <td colspan="4"><strong>Database Configuration</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><code>DB_HOST</code> or <code>PG_HOST</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>localhost</code></td>
+                                    <td>PostgreSQL database host</td>
+                                </tr>
+                                <tr>
+                                    <td><code>DB_PORT</code> or <code>PG_PORT</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>5432</code></td>
+                                    <td>PostgreSQL database port</td>
+                                </tr>
+                                <tr>
+                                    <td><code>DB_NAME</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>agui-server-agent</code></td>
+                                    <td>PostgreSQL database name</td>
+                                </tr>
+                                <tr>
+                                    <td><code>DB_USERNAME</code> or <code>PG_USER</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>postgres</code></td>
+                                    <td>PostgreSQL database username</td>
+                                </tr>
+                                <tr>
+                                    <td><code>DB_PASSWORD</code> or <code>PG_PASSWORD</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>""</code></td>
+                                    <td>PostgreSQL database password</td>
+                                </tr>
+                                
+                                <!-- Server Configuration -->
+                                <tr class="section-header">
+                                    <td colspan="4"><strong>Server Configuration</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><code>PORT</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>8080</code></td>
+                                    <td>Server port (5020 for local development)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>HOST</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>0.0.0.0</code></td>
+                                    <td>Server host address</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ENVIRONMENT</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>development</code></td>
+                                    <td>Application environment (development, production)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>DEBUG</code></td>
+                                    <td><span class="badge optional">Optional</span></td>
+                                    <td><code>false</code></td>
+                                    <td>Enable debug mode</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="config-title" style="margin-top: 24px;">Example Configuration</h3>
+                    <div class="code-block-container">
+                        <div class="code-block-header">
+                            <span>.env file</span>
+                            <button class="copy-btn" onclick="copyEnvExample()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span id="copy-env-text">Copy</span>
+                            </button>
+                        </div>
+                        <pre class="code-block" id="env-example"># Workflow Configuration
+WORKFLOW_NODES='[{"id":"start","type":"start"},{"id":"agent1","type":"agent","agent_ref":"research-agent"}]'
+WORKFLOW_EDGES='[{"source":"start","target":"agent1"}]'
+WORKFLOW_AGENT_LIST='[{"agentName":"research-agent","agentUrl":"http://localhost:5016"}]'
+
+# Azure OpenAI Configuration
+LLM_ENDPOINT=https://your-openai.openai.azure.com/
+LLM_KEY=your-api-key-here
+LLM_DEPLOYMENT_NAME=gpt-4o</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>📚 Need Help?</strong><br>
+                        For detailed workflow configuration and examples, see the 
+                        <a href="https://github.com/ey-org/ey-ai-art-agent-orchestrator/blob/develop/docs/DETAILS.md" target="_blank">
+                            DETAILS.md documentation
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <br>
+
+            <!-- Sync Parameters to Null Platform -->
+            <section class="personal-info">
+                <h2 class="section-title">Sync Parameters to Fabric Developer Workflow Application</h2>
+                <p class="section-description">
+                    Automatically sync your local environment variables to Fabric Developer Workflow Application using the <code>make params</code> command.
+                    This eliminates manual configuration in the Application Dashboard.
+                </p>
+
+                <h3 class="config-title" style="margin-top: 24px;">Prerequisites</h3>
+                <div style="margin: 16px 0;">
+                    <ol style="margin: 0; padding-left: 24px; color: #495057; line-height: 1.8;">
+                        <li style="margin-bottom: 20px;">
+                            <strong>Install Fabric Developer Journey CLI from Null Platform:</strong>
+                            <div class="code-block-container" style="margin-top: 8px;">
+                                <pre class="code-block" style="padding: 12px;">npm install -g @nullplatform/cli</pre>
+                            </div>
+                        </li>
+                        <li style="margin-bottom: 20px;">
+                            <strong>Get your API Key:</strong><br>
+                            <span style="margin-top: 4px; display: block;">Go to your <strong>App Dashboard</strong> from <strong>Fabric Workspace</strong> → Click <strong>user profile icon</strong> → Click <strong>"Copy personal access token"</strong></span>
+                        </li>
+                        <li style="margin-bottom: 20px;">
+                            <strong>Export the API Key:</strong>
+                            <div class="code-block-container" style="margin-top: 8px;">
+                                <pre class="code-block" style="padding: 12px;">export NP_TOKEN=&lt;your-token&gt;</pre>
+                            </div>
+                        </li>
+                        <li style="margin-bottom: 20px;">
+                            <strong>Get and Add App NRN to <code>.env</code>:</strong>
+                            <ol style="margin: 12px 0 0 20px; padding: 0; line-height: 1.8;">
+                                <li>Go to your <strong>Application Dashboard</strong></li>
+                                <li>Click the <strong>NRN button</strong> to copy your application's NRN</li>
+                                <li>Add it to your <code>.env</code> file:</li>
+                            </ol>
+                            <div class="code-block-container" style="margin-top: 8px;">
+                                <pre class="code-block" style="padding: 12px;">APP_NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211</pre>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3 class="config-title" style="margin-top: 24px;">Run the Command</h3>
+                <p class="config-description">
+                    Once prerequisites are met, run this command in your terminal:
+                </p>
+
+                <div class="code-block-container">
+                    <div class="code-block-header">
+                        <span>Terminal Command</span>
+                        <button class="copy-btn" onclick="copyMakeParamsCommand()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copy-params-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-block" id="make-params-command"># Basic usage (reads APP_NRN from .env)
+make params
+
+# Or specify NRN directly (use your NRN copied from Application Dashboard)
+# Option 1: Using NRN variable (cleanest syntax)
+make params NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211
+
+# Option 2: Using ARGS variable
+make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211"
+
+# Option 3: Call script directly
+./scripts/configure-parameters.sh --nrn organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211</pre>
+                </div>
+
+                <div class="info-box" style="margin-top: 24px; background: #fff3cd; border-left-color: #ffc107;">
+                    <strong>🔒 Secret Parameters</strong><br>
+                    These parameters are automatically marked as secrets: <code>LLM_KEY</code>, <code>EMBEDDING_API_KEY</code>, 
+                    <code>DB_PASSWORD</code>, <code>PG_PASSWORD</code>, <code>SECURITY_SECRET_KEY</code>, <code>NP_TOKEN</code>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+          <div slot="content">
+            <div style="display: flex; justify-content: space-between">
+              <div>
+                <img
+                  src="/static/ey-footer.svg"
+                  alt="EY Logo"
+                  style="width: 70px; height: auto"
+                />
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: flex-end;
+                  margin-bottom: 8px;
+                  flex-direction: column;
+                  text-align: right;
+                "
+              >
+                <div style="margin-bottom: 8px">
+                  <a href="#" class="text-link"> Privacy Statement</a>
+                </div>
+                <div class="body-3-light">
+                  © 2025 EYGM Limited | All Rights Reserved.
+                </div>
+                <div class="body-3-light mt-5">
+                  Content within this application is confidential and meant for
+                  EY staff and EY clients only.
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+        // Generate dynamic base URL from current location
+        function getBaseUrl() {
+            return `${window.location.protocol}//${window.location.host}`;
+        }
+
+        // Update curl command with dynamic URL
+        function updateCurlCommand() {
+            const baseUrl = getBaseUrl();
+            const curlCommandElement = document.getElementById('curl-command');
+            const curlCommand = `curl -X POST ${baseUrl}/agui \\
+-H "Content-Type: application/json" \\
+-H "Accept: text/event-stream" \\
+-d '{
+  "messages": [
+    {"role": "user", "content": "Explain quantum computing in simple terms"}
+  ],
+  "threadId": "conversation-123"
+}'`;
+            curlCommandElement.textContent = curlCommand;
+
+            // Also update the response example
+            const responseExample = `event: run_started
+data: {"threadId":"conversation-123","runId":"abc-456"}
+
+event: text_message_start
+data: {"messageId":"msg-789","role":"assistant"}
+
+event: text_message_content
+data: {"messageId":"msg-789","delta":"Quantum computing is..."}
+
+event: text_message_end
+data: {"messageId":"msg-789"}
+
+event: run_finished
+data: {"threadId":"conversation-123","runId":"abc-456"}`;
+            const responseElement = document.querySelector('.info-box pre');
+            if (responseElement) {
+                responseElement.textContent = responseExample;
+            }
+        }
+
+        // Initialize dynamic content on page load
+        document.addEventListener('DOMContentLoaded', updateCurlCommand);
+
+        // Fetch and display health status
+        async function fetchHealthStatus() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                
+                // Hide loading, show dashboard
+                document.getElementById('status-loading').style.display = 'none';
+                document.getElementById('status-dashboard').style.display = 'block';
+                
+                // Update overall status
+                updateOverallStatus(data);
+                
+                // Update subsystems
+                // Override Azure OpenAI status to DEGRADED if credentials are missing
+                const azureOpenAIStatus = {...data.subsystems.azure_openai};
+                if (!azureOpenAIStatus.endpoint_configured || !azureOpenAIStatus.api_key_configured) {
+                    azureOpenAIStatus.status = 'DEGRADED';
+                }
+                
+                updateSubsystemCard('azure-openai-card', 'Azure OpenAI', azureOpenAIStatus, {
+                    'Endpoint': azureOpenAIStatus.endpoint_configured ? '✓ Configured' : '✗ Missing (LLM_ENDPOINT)',
+                    'API Key': azureOpenAIStatus.api_key_configured ? '✓ Configured' : '✗ Missing (LLM_KEY)',
+                    'Deployment': azureOpenAIStatus.deployment
+                });
+                
+                // Override Embedding Service status if credentials are missing
+                const embeddingStatus = {...data.subsystems.embedding_service};
+                if (!embeddingStatus.base_url_configured || !embeddingStatus.api_key_configured) {
+                    embeddingStatus.status = 'DEGRADED';
+                }
+                
+                updateSubsystemCard('embedding-card', 'Embedding Service', embeddingStatus, {
+                    'Base URL': embeddingStatus.base_url_configured ? '✓ Configured' : '✗ Missing (EMBEDDING_BASE_URL)',
+                    'API Key': embeddingStatus.api_key_configured ? '✓ Configured' : '✗ Missing (EMBEDDING_API_KEY)',
+                    'Provider': embeddingStatus.provider
+                });
+                
+                // Override Database status if password is missing
+                const databaseStatus = {...data.subsystems.database};
+                if (!databaseStatus.password_configured) {
+                    databaseStatus.status = 'DEGRADED';
+                }
+                
+                updateSubsystemCard('database-card', 'Database', databaseStatus, {
+                    'Host': databaseStatus.host,
+                    'Port': databaseStatus.port,
+                    'Password': databaseStatus.password_configured ? '✓ Configured' : '✗ Missing (DB_PASSWORD)'
+                });
+                
+                // Override Workflow status if configuration is missing
+                const workflowStatus = {...data.subsystems.workflow_config};
+                if (!workflowStatus.nodes_configured || !workflowStatus.edges_configured || !workflowStatus.agents_configured) {
+                    workflowStatus.status = 'DEGRADED';
+                }
+                
+                updateSubsystemCard('workflow-card', 'Workflow Config', workflowStatus, {
+                    'Nodes': workflowStatus.nodes_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_NODES)',
+                    'Edges': workflowStatus.edges_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_EDGES)',
+                    'Agents': workflowStatus.agents_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_AGENT_LIST)'
+                });
+                
+            } catch (error) {
+                console.error('Error fetching health status:', error);
+                document.getElementById('status-loading').innerHTML = 
+                    '<p style="color: #dc3545;">Failed to load system status</p>';
+            }
+        }
+        
+        function updateOverallStatus(data) {
+            const badge = document.getElementById('overall-badge');
+            const timestamp = document.getElementById('status-timestamp');
+            
+            const statusClass = data.status.toLowerCase();
+            badge.innerHTML = `<span class="status-badge ${statusClass}">${data.status}</span>`;
+            
+            const date = new Date(data.timestamp);
+            timestamp.textContent = `Last updated: ${date.toLocaleString()} • Version ${data.version} • ${data.environment}`;
+        }
+        
+        function updateSubsystemCard(cardId, title, subsystem, details) {
+            const card = document.getElementById(cardId);
+            const statusClass = subsystem.status.toLowerCase();
+            
+            let detailsHtml = '';
+            for (const [label, value] of Object.entries(details)) {
+                detailsHtml += `
+                    <div class="status-detail">
+                        <span class="status-detail-label">${label}:</span>
+                        <span class="status-detail-value">${value}</span>
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h4>${title}</h4>
+                    <span class="status-icon ${statusClass}"></span>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <span class="status-badge ${statusClass}">${subsystem.status}</span>
+                </div>
+                ${detailsHtml}
+            `;
+        }
+        
+        // Initial load
+        fetchHealthStatus();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(fetchHealthStatus, 30000);
+
+        // Copy curl command function
+        function copyCurlCommand() {
+            const curlCommand = document.getElementById('curl-command').textContent;
+            const copyButton = document.querySelector('#curl-command').parentElement.querySelector('.copy-btn');
+            const copyText = document.getElementById('copy-text');
+            
+            navigator.clipboard.writeText(curlCommand).then(() => {
+                copyButton.classList.add('copied');
+                copyText.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    copyButton.classList.remove('copied');
+                    copyText.textContent = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                copyText.textContent = 'Failed';
+            });
+        }
+
+        // Copy env example function
+        function copyEnvExample() {
+            const envExample = document.getElementById('env-example').textContent;
+            const copyButton = document.querySelector('#env-example').parentElement.querySelector('.copy-btn');
+            const copyText = document.getElementById('copy-env-text');
+            
+            navigator.clipboard.writeText(envExample).then(() => {
+                copyButton.classList.add('copied');
+                copyText.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    copyButton.classList.remove('copied');
+                    copyText.textContent = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                copyText.textContent = 'Failed';
+            });
+        }
+
+        // Copy make params command function
+        function copyMakeParamsCommand() {
+            const makeParamsCommand = document.getElementById('make-params-command').textContent;
+            const copyButton = document.querySelector('#make-params-command').parentElement.querySelector('.copy-btn');
+            const copyText = document.getElementById('copy-params-text');
+            
+            navigator.clipboard.writeText(makeParamsCommand).then(() => {
+                copyButton.classList.add('copied');
+                copyText.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    copyButton.classList.remove('copied');
+                    copyText.textContent = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                copyText.textContent = 'Failed';
+            });
+        }
+    </script>
+  </body>
+</html>

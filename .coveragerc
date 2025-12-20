@@ -1,0 +1,15 @@
+[run]
+relative_files = True
+
+[xml]
+output = coverage.xml
+
+[html]
+directory = htmlcov
+
+[report]
+omit =
+    */tests/*
+    */__pycache__/*
+    */venv/*
+    */.venv/*

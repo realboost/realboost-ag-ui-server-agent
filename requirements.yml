@@ -1,0 +1,24 @@
+# This file allows the starterkit publisher to define what developer tools licenses are required to run it. Available licenses (SONAR, GITHUB, ARTIFACTORY)
+requirements:
+  - name: Github
+    description: License to manage git repositories
+    type: GITHUB
+  - name: Jfrog
+    description: License to manage builds and artifacts
+    type: ARTIFACTORY
+    repositories:
+      - packageType: docker
+        environments:
+          - DEV
+          - QA
+      - packageType: generic
+        environments:
+          - DEV
+          - QA
+      - packageType: helm
+        environments:
+          - DEV
+          - QA
+  - name: Sonarqube
+    description: License to manage code analysis
+    type: SONARQUBE

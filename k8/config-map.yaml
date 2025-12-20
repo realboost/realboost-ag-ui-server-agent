@@ -1,0 +1,20 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ey-art-orchestrator-config
+  namespace: default
+  labels:
+    app: ey-art-orchestrator
+data:
+  # Python configuration
+  PYTHONPATH: "/app"
+  PYTHONUNBUFFERED: "1"
+
+  # Server configuration
+  HOST: "0.0.0.0"
+  PORT: "8080"
+
+  # Logging configuration
+  LOG_LEVEL: "INFO"
+

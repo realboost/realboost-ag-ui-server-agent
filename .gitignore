@@ -1,0 +1,8 @@
+.idea/
+*.iml
+__pycache__/
+.coverage
+coverage.xml
+build.log
+/.venv/
+.env
