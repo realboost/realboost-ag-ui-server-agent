@@ -100,10 +100,9 @@
                 </p>
                 
                 <p class="design-description">
-                    Uses <strong>Agent Framework Workflows</strong> with a graph-based architecture for defining 
-                    complex agent interactions. Workflows are composed of <strong>nodes</strong> (representing agents) 
-                    and <strong>edges</strong> (representing connections and message flow between agents), enabling 
-                    sophisticated multi-step reasoning and task delegation patterns.
+                    Provides a <strong>simple RAG agent</strong> with direct Azure OpenAI integration for 
+                    intelligent responses. The agent supports both A2A Protocol for agent-to-agent communication 
+                    and AG-UI Protocol for real-time streaming chat experiences with comprehensive health monitoring.
                 </p>
                 
                 <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: nowrap;">
@@ -189,7 +188,6 @@
 
                     <!-- Subsystems Grid -->
                     <div class="status-grid">
-                        <div id="authentication-card" class="subsystem-card"></div>
                         <div id="azure-openai-card" class="subsystem-card"></div>
                         <div id="embedding-card" class="subsystem-card"></div>
                         <div id="database-card" class="subsystem-card"></div>
@@ -605,47 +603,10 @@ make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=112
         // Initialize dynamic content on page load
         document.addEventListener('DOMContentLoaded', updateCurlCommand);
 
-        // Helper function to get authentication token
-        function getAuthToken() {
-            // Try to get token from sessionStorage first
-            let token = sessionStorage.getItem('auth_token');
-            if (token) return token;
-            
-            // Try localStorage as fallback
-            token = localStorage.getItem('auth_token');
-            if (token) return token;
-            
-            // Try to get from cookie
-            const cookieMatch = document.cookie.match(/auth_token=([^;]+)/);
-            if (cookieMatch) return cookieMatch[1];
-            
-            return null;
-        }
-
         // Fetch and display health status
         async function fetchHealthStatus() {
             try {
-                // Prepare headers with authentication if token is available
-                const headers = {};
-                const token = getAuthToken();
-                if (token) {
-                    headers['Authorization'] = `Bearer ${token}`;
-                }
-                
-                const response = await fetch('/health', { headers });
-                
-                // Handle authentication errors
-                if (response.status === 401) {
-                    document.getElementById('status-loading').style.display = 'none';
-                    document.getElementById('status-dashboard').style.display = 'block';
-                    document.getElementById('status-dashboard').innerHTML = 
-                        '<div style="text-align: center; padding: 40px; color: #dc3545;">' +
-                        '<h3>Authentication Required</h3>' +
-                        '<p>Please provide a valid authentication token to view the health status.</p>' +
-                        '</div>';
-                    return;
-                }
-                
+                const response = await fetch('/health');
                 const data = await response.json();
                 
                 // Hide loading, show dashboard
@@ -700,52 +661,6 @@ make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=112
                     'Agent Name': data.details.agent.name,
                     'Timeout': data.details.agent.timeout + 's'
                 });
-                
-                // Add Authentication status card (always show, placed first)
-                if (data.authentication) {
-                    const authData = data.authentication;
-                    
-                    // Determine status: UP if enabled AND valid token, otherwise DEGRADED
-                    let authStatusValue = 'DEGRADED';
-                    let authDetails = {};
-                    
-                    if (authData.enabled) {
-                        // Auth is enabled
-                        if (authData.token_provided && authData.token_valid) {
-                            authStatusValue = 'UP';
-                            authDetails = {
-                                'Status': 'Enabled',
-                                'Token': 'Valid',
-                                'User': authData.user || 'Authenticated'
-                            };
-                        } else if (authData.token_provided && !authData.token_valid) {
-                            authStatusValue = 'DEGRADED';
-                            authDetails = {
-                                'Status': 'Enabled',
-                                'Token': 'Invalid or Expired',
-                                'Action': 'Provide valid token'
-                            };
-                        } else {
-                            authStatusValue = 'DEGRADED';
-                            authDetails = {
-                                'Status': 'Enabled',
-                                'Token': 'Not Provided',
-                                'Action': 'Include Authorization header'
-                            };
-                        }
-                    } else {
-                        // Auth is disabled - show as DEGRADED with appropriate message
-                        authStatusValue = 'DEGRADED';
-                        authDetails = {
-                            'Status': 'Disabled',
-                            'Config': 'AUTH_ENABLED=false',
-                            'Info': 'Set AUTH_ENABLED=true to enable'
-                        };
-                    }
-                    
-                    const authStatus = { status: authStatusValue };
-                    updateSubsystemCard('authentication-card', 'Authentication', authStatus, authDetails);
-                }
                 
             } catch (error) {
                 console.error('Error fetching health status:', error);
