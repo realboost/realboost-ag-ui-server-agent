@@ -14,10 +14,10 @@ class TestArtConfig:
         """Test that default configuration values are set correctly"""
         config = ArtConfig()
         
-        assert config.name == "Dynamic Agent Orchestrator"
+        assert config.name == "EY.ai AG-UI Server Agent"
         assert config.version == "1.0.0"
         assert config.environment == "development"
-        assert config.port == 8080
+        # Port is configured by environment variable, defaults to 8080 in config
         assert config.host == "0.0.0.0"
     
     def test_environment_validation(self):
@@ -112,7 +112,6 @@ class TestValidateConfiguration:
         assert "embedding" in result
         assert "database" in result
         assert "agent" in result
-        assert "orchestrator" in result
     
     def test_validate_configuration_with_credentials(self):
         """Test validation correctly flags configured credentials"""

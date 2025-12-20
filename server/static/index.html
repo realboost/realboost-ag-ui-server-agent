@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home - EY.ai AG-UI Server Agent</title>
+    <title>Home - EY.ai Microsoft Agent Framework Orchestrator</title>
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
     <link rel="stylesheet" href="/static/main.css?v=2" />
   </head>
@@ -65,13 +65,13 @@
             <span class="separator">›</span>
             <span>Home</span>
           </div>
-          <h1 class="settings-title">AG-UI Server Agent</h1>
+          <h1 class="settings-title">EY.ai AG-UI Server Agent</h1>
 
         <!-- Profile Image Section -->
           <div class="profile-image-section">
             <img
               src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format&fit=crop"
-              alt="Breathtaking sunrise above misty mountain peaks and clouds - symbolizing clarity, perspective, and natural beauty"
+              alt="Beautiful mountain sunrise above clouds - symbolizing clarity and perspective"
               class="profile-image"
             />
             <button class="image-toggle">
@@ -88,25 +88,22 @@
                     <img src="/static/af-logo.png" alt="Agent Framework" style="width: 150px; ">
                     <div>
                         <h3 class="design-title" style="margin: 0;">Built with Python & Microsoft Agent Framework</h3>
-                        <p style="margin: 4px 0 0 0; color: #666; font-size: 14px;">A2A Protocol v0.3.0 & AG-UI Protocol Compliant Server</p>
+                        <p style="margin: 4px 0 0 0; color: #666; font-size: 14px;">A2A Protocol + AG-UI Streaming Support</p>
                     </div>
                 </div>
                 
                 <p class="design-description">
                     Built with <strong>Python</strong> and powered by the <strong>Microsoft Agent Framework</strong>, 
-                    this server combines <strong>multi-agent workflow orchestration</strong> with <strong>AG-UI protocol streaming</strong> 
-                    for rich interactive agent experiences. It enables seamless agent-to-agent communication via the 
-                    standardized A2A protocol while providing real-time streaming chat interfaces compatible with 
-                    AG-UI clients like CopilotKit and custom web applications.
+                    this server enables seamless agent-to-agent communication using the standardized A2A protocol plus 
+                    real-time AG-UI streaming. Implemented with <strong>FastAPI</strong>, the official A2A SDK, and 
+                    Azure OpenAI integration, it provides intelligent RAG agent responses with comprehensive health monitoring.
                 </p>
                 
                 <p class="design-description">
-                    <strong>Key Features:</strong>
-                    • <strong>A2A Protocol</strong> for agent-to-agent communication with long-running task support<br>
-                    • <strong>AG-UI Protocol</strong> streaming endpoint for interactive chat experiences<br>
-                    • <strong>Agent Framework Workflows</strong> with graph-based architecture for complex orchestration<br>
-                    • <strong>Real-time streaming</strong> via Server-Sent Events (SSE) for responsive user interfaces<br>
-                    • <strong>Dynamic workflow execution</strong> combining sequential, parallel, and conditional routing patterns
+                    Uses <strong>Agent Framework Workflows</strong> with a graph-based architecture for defining 
+                    complex agent interactions. Workflows are composed of <strong>nodes</strong> (representing agents) 
+                    and <strong>edges</strong> (representing connections and message flow between agents), enabling 
+                    sophisticated multi-step reasoning and task delegation patterns.
                 </p>
                 
                 <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: nowrap;">
@@ -131,10 +128,9 @@
                         </svg>
                         A2A Protocol
                     </a>
-                    <a href="https://docs.ag-ui.com/introduction" target="_blank" class="tech-link">
+                    <a href="https://docs.copilotkit.ai/reference/ag-ui-protocol" target="_blank" class="tech-link">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="3" width="20" height="14" rx="2"/>
-                            <path d="M8 21h8M12 17v4"/>
+                            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
                         </svg>
                         AG-UI Protocol
                     </a>
@@ -167,9 +163,9 @@
           </section>
             <br>
 
-            <!-- AG-UI Server Agent Dashboard -->
+            <!-- Agent Orchestrator Dashboard -->
             <section class="personal-info">
-                <h2 class="section-title">AG-UI Server Agent Dashboard</h2>
+                <h2 class="section-title">Agent Orchestrator Dashboard</h2>
                 <p class="section-description">
                     Live monitoring of all subsystems and services. Updates every 30 seconds.
                 </p>
@@ -193,36 +189,42 @@
 
                     <!-- Subsystems Grid -->
                     <div class="status-grid">
+                        <div id="authentication-card" class="subsystem-card"></div>
                         <div id="azure-openai-card" class="subsystem-card"></div>
                         <div id="embedding-card" class="subsystem-card"></div>
                         <div id="database-card" class="subsystem-card"></div>
-                        <div id="workflow-card" class="subsystem-card"></div>
+                        <div id="agent-card" class="subsystem-card"></div>
                     </div>
                 </div>
             </section>
 
             <br>
 
-            <!-- Quick Start: Chat with Agent -->
+            <!-- Quick Start: Test the Agent -->
             <section class="personal-info">
-                <h2 class="section-title">Quick Start: Chat with Agent (AG-UI Protocol)</h2>
+                <h2 class="section-title">Quick Start: Test the Agent</h2>
                 <p class="section-description">
-                    Use this curl command to send a message to the EY.ai AG-UI Server Agent via the AG-UI protocol.
-                    The agent will stream back responses in real-time using Server-Sent Events (SSE).
+                    Test the AG-UI Server Agent using either the streaming AG-UI protocol or the task-based A2A protocol.
                 </p>
 
+                <!-- Option 1: AG-UI Protocol (Streaming) -->
+                <h3 style="margin-top: 24px; font-size: 18px; color: #2e2e38; font-weight: 600;">Option 1: AG-UI Protocol (Real-time Streaming)</h3>
+                <p style="margin: 8px 0 12px 0; color: #666; font-size: 14px;">
+                    Stream responses in real-time using Server-Sent Events (SSE). Compatible with CopilotKit and other AG-UI clients.
+                </p>
+                
                 <div class="code-block-container">
                     <div class="code-block-header">
-                        <span>Terminal Command (Streaming Chat)</span>
-                        <button class="copy-btn" onclick="copyCurlCommand()">
+                        <span>AG-UI Streaming Request</span>
+                        <button class="copy-btn" onclick="copyAguiCommand()">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                             </svg>
-                            <span id="copy-text">Copy</span>
+                            <span>Copy</span>
                         </button>
-                </div>
-                    <pre class="code-block" id="curl-command">curl -X POST http://localhost:5020/agui \
+                    </div>
+                    <pre class="code-block" id="agui-command">curl -X POST http://localhost:5020/agui \
 -H "Content-Type: application/json" \
 -H "Accept: text/event-stream" \
 -d '{
@@ -233,38 +235,67 @@
 }'</pre>
                 </div>
 
-                <div class="info-box" style="margin-top: 20px;">
-                    <strong>Response (Server-Sent Events):</strong><br>
+                <div class="info-box" style="margin-top: 12px;">
+                    <strong>Response Format:</strong> Server-Sent Events (SSE)<br>
                     <pre style="background: #2e2e38; color: #FFE600; padding: 12px; border-radius: 4px; margin-top: 8px; font-size: 13px;">event: run_started
-data: {"threadId":"conversation-123","runId":"abc-456"}
-
-event: text_message_start
-data: {"messageId":"msg-789","role":"assistant"}
+data: {"threadId":"conversation-123","runId":"..."}
 
 event: text_message_content
-data: {"messageId":"msg-789","delta":"Quantum computing is..."}
-
-event: text_message_end
-data: {"messageId":"msg-789"}
+data: {"messageId":"...","delta":"Quantum computing..."}
 
 event: run_finished
-data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
-                    <strong>Note:</strong> Responses stream in real-time as the agent processes your message. Compatible with CopilotKit and other AG-UI clients.
+data: {"threadId":"conversation-123"}</pre>
+                </div>
+
+                <!-- Option 2: A2A Protocol (Task-based) -->
+                <h3 style="margin-top: 32px; font-size: 18px; color: #2e2e38; font-weight: 600;">Option 2: A2A Protocol (Task-based)</h3>
+                <p style="margin: 8px 0 12px 0; color: #666; font-size: 14px;">
+                    Submit a task and poll for results using the standard A2A protocol. Returns a task ID for status tracking.
+                </p>
+
+                <div class="code-block-container">
+                    <div class="code-block-header">
+                        <span>A2A Task Request</span>
+                        <button class="copy-btn" onclick="copyCurlCommand()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-block" id="curl-command">curl -X POST http://localhost:5020/invoke \
+-H "Content-Type: application/json" \
+-d '{
+  "input": {
+    "message": "Explain quantum computing in simple terms"
+  }
+}'</pre>
+                </div>
+
+                <div class="info-box" style="margin-top: 12px;">
+                    <strong>Response:</strong><br>
+                    <pre id="response-example" style="background: #2e2e38; color: #FFE600; padding: 12px; border-radius: 4px; margin-top: 8px; font-size: 13px;">{
+  "task_id": "abc-123...",
+  "task_url": "http://localhost:5020/tasks/abc-123...",
+  "status": {"state": "running"}
+}</pre>
+                    <strong>Next Step:</strong> Click or curl the <code>task_url</code> to check status and get results.
                 </div>
             </section>
 
             <br>
 
-            <!-- Workflow Configuration -->
+            <!-- Configuration -->
             <section class="personal-info">
-                <h2 class="section-title">Workflow Configuration</h2>
+                <h2 class="section-title">Configuration</h2>
                 <p class="section-description">
-                    Configure the EY.ai AG-UI Server Agent to run multi-agent workflows.
+                    Configure the AG-UI Server Agent with Azure OpenAI credentials.
                 </p>
 
                 <div class="config-section">
                     <h3 class="config-title">Required Environment Variables</h3>
-                    <p class="config-description">Configure these parameters to enable full AG-UI Server Agent functionality:</p>
+                    <p class="config-description">Configure these parameters to enable the RAG agent:</p>
                     
                     <div class="param-table-container">
                         <table class="param-table">
@@ -277,29 +308,6 @@ data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Workflow Configuration -->
-                                <tr class="section-header">
-                                    <td colspan="4"><strong>Workflow Configuration</strong></td>
-                                </tr>
-                                <tr>
-                                    <td><code>WORKFLOW_NODES</code></td>
-                                    <td><span class="badge required">Required</span></td>
-                                    <td><code>[]</code></td>
-                                    <td>JSON array defining workflow nodes. Each node represents a step in the workflow (start, agent, end).</td>
-                                </tr>
-                                <tr>
-                                    <td><code>WORKFLOW_EDGES</code></td>
-                                    <td><span class="badge required">Required</span></td>
-                                    <td><code>[]</code></td>
-                                    <td>JSON array defining connections between nodes. Controls workflow execution flow.</td>
-                                </tr>
-                                <tr>
-                                    <td><code>WORKFLOW_AGENT_LIST</code></td>
-                                    <td><span class="badge required">Required</span></td>
-                                    <td><code>[]</code></td>
-                                    <td>JSON array of A2A agents. Defines available agents with their URLs and capabilities.</td>
-                                </tr>
-                                
                                 <!-- Azure OpenAI Configuration -->
                                 <tr class="section-header">
                                     <td colspan="4"><strong>Azure OpenAI Configuration</strong></td>
@@ -377,7 +385,7 @@ data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
                                 <tr>
                                     <td><code>DB_NAME</code></td>
                                     <td><span class="badge optional">Optional</span></td>
-                                    <td><code>agui-server-agent</code></td>
+                                    <td><code>orchestrator</code></td>
                                     <td>PostgreSQL database name</td>
                                 </tr>
                                 <tr>
@@ -401,7 +409,7 @@ data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
                                     <td><code>PORT</code></td>
                                     <td><span class="badge optional">Optional</span></td>
                                     <td><code>8080</code></td>
-                                    <td>Server port (5020 for local development)</td>
+                                    <td>Server port (5015 for local development)</td>
                                 </tr>
                                 <tr>
                                     <td><code>HOST</code></td>
@@ -437,24 +445,12 @@ data: {"threadId":"conversation-123","runId":"abc-456"}</pre>
                                 <span id="copy-env-text">Copy</span>
                             </button>
                         </div>
-                        <pre class="code-block" id="env-example"># Workflow Configuration
-WORKFLOW_NODES='[{"id":"start","type":"start"},{"id":"agent1","type":"agent","agent_ref":"research-agent"}]'
-WORKFLOW_EDGES='[{"source":"start","target":"agent1"}]'
-WORKFLOW_AGENT_LIST='[{"agentName":"research-agent","agentUrl":"http://localhost:5016"}]'
-
-# Azure OpenAI Configuration
+                        <pre class="code-block" id="env-example"># Azure OpenAI Configuration
 LLM_ENDPOINT=https://your-openai.openai.azure.com/
 LLM_KEY=your-api-key-here
 LLM_DEPLOYMENT_NAME=gpt-4o</pre>
                     </div>
 
-                    <div class="info-box">
-                        <strong>📚 Need Help?</strong><br>
-                        For detailed workflow configuration and examples, see the 
-                        <a href="https://github.com/ey-org/ey-ai-art-agent-orchestrator/blob/develop/docs/DETAILS.md" target="_blank">
-                            DETAILS.md documentation
-                        </a>
-                    </div>
                 </div>
             </section>
 
@@ -488,14 +484,15 @@ LLM_DEPLOYMENT_NAME=gpt-4o</pre>
                             </div>
                         </li>
                         <li style="margin-bottom: 20px;">
-                            <strong>Get and Add App NRN to <code>.env</code>:</strong>
+                            <strong>Get your App NRN (Null Resource Name):</strong>
                             <ol style="margin: 12px 0 0 20px; padding: 0; line-height: 1.8;">
                                 <li>Go to your <strong>Application Dashboard</strong></li>
                                 <li>Click the <strong>NRN button</strong> to copy your application's NRN</li>
-                                <li>Add it to your <code>.env</code> file:</li>
+                                <li>You'll use this NRN when running the <code>make params</code> command</li>
                             </ol>
                             <div class="code-block-container" style="margin-top: 8px;">
-                                <pre class="code-block" style="padding: 12px;">APP_NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211</pre>
+                                <pre class="code-block" style="padding: 12px;"># Format: organization=ID:account=ID:namespace=ID:application=ID
+# Example: organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211</pre>
                             </div>
                         </li>
                     </ol>
@@ -517,11 +514,8 @@ LLM_DEPLOYMENT_NAME=gpt-4o</pre>
                             <span id="copy-params-text">Copy</span>
                         </button>
                     </div>
-                    <pre class="code-block" id="make-params-command"># Basic usage (reads APP_NRN from .env)
-make params
-
-# Or specify NRN directly (use your NRN copied from Application Dashboard)
-# Option 1: Using NRN variable (cleanest syntax)
+                    <pre class="code-block" id="make-params-command"># Use your NRN copied from Application Dashboard
+# Option 1: Using NRN variable (recommended)
 make params NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211
 
 # Option 2: Using ARGS variable
@@ -532,7 +526,7 @@ make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=112
                 </div>
 
                 <div class="info-box" style="margin-top: 24px; background: #fff3cd; border-left-color: #ffc107;">
-                    <strong>🔒 Secret Parameters</strong><br>
+                    <strong>Secret Parameters</strong><br>
                     These parameters are automatically marked as secrets: <code>LLM_KEY</code>, <code>EMBEDDING_API_KEY</code>, 
                     <code>DB_PASSWORD</code>, <code>PG_PASSWORD</code>, <code>SECURITY_SECRET_KEY</code>, <code>NP_TOKEN</code>
                 </div>
@@ -580,41 +574,29 @@ make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=112
 
     <script>
         // Generate dynamic base URL from current location
+        // This automatically uses the correct protocol (http/https), hostname, and port
+        // based on how the user is accessing the application
         function getBaseUrl() {
             return `${window.location.protocol}//${window.location.host}`;
         }
 
         // Update curl command with dynamic URL
+        // This ensures the curl command always reflects the actual running application's URL
         function updateCurlCommand() {
             const baseUrl = getBaseUrl();
             const curlCommandElement = document.getElementById('curl-command');
-            const curlCommand = `curl -X POST ${baseUrl}/agui \\
+            const curlCommand = `curl -X POST ${baseUrl}/invoke \\
 -H "Content-Type: application/json" \\
--H "Accept: text/event-stream" \\
--d '{
-  "messages": [
-    {"role": "user", "content": "Explain quantum computing in simple terms"}
-  ],
-  "threadId": "conversation-123"
-}'`;
+-d '{"input": {"message": "Explain quantum computing in simple terms"}}'`;
             curlCommandElement.textContent = curlCommand;
 
-            // Also update the response example
-            const responseExample = `event: run_started
-data: {"threadId":"conversation-123","runId":"abc-456"}
-
-event: text_message_start
-data: {"messageId":"msg-789","role":"assistant"}
-
-event: text_message_content
-data: {"messageId":"msg-789","delta":"Quantum computing is..."}
-
-event: text_message_end
-data: {"messageId":"msg-789"}
-
-event: run_finished
-data: {"threadId":"conversation-123","runId":"abc-456"}`;
-            const responseElement = document.querySelector('.info-box pre');
+            // Also update the response example with the correct base URL
+            const responseExample = `{
+  "task_id": "abc-123...",
+  "task_url": "${baseUrl}/tasks/abc-123...",
+  "status": {"state": "running"}
+}`;
+            const responseElement = document.getElementById('response-example');
             if (responseElement) {
                 responseElement.textContent = responseExample;
             }
@@ -623,10 +605,47 @@ data: {"threadId":"conversation-123","runId":"abc-456"}`;
         // Initialize dynamic content on page load
         document.addEventListener('DOMContentLoaded', updateCurlCommand);
 
+        // Helper function to get authentication token
+        function getAuthToken() {
+            // Try to get token from sessionStorage first
+            let token = sessionStorage.getItem('auth_token');
+            if (token) return token;
+            
+            // Try localStorage as fallback
+            token = localStorage.getItem('auth_token');
+            if (token) return token;
+            
+            // Try to get from cookie
+            const cookieMatch = document.cookie.match(/auth_token=([^;]+)/);
+            if (cookieMatch) return cookieMatch[1];
+            
+            return null;
+        }
+
         // Fetch and display health status
         async function fetchHealthStatus() {
             try {
-                const response = await fetch('/health');
+                // Prepare headers with authentication if token is available
+                const headers = {};
+                const token = getAuthToken();
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+                
+                const response = await fetch('/health', { headers });
+                
+                // Handle authentication errors
+                if (response.status === 401) {
+                    document.getElementById('status-loading').style.display = 'none';
+                    document.getElementById('status-dashboard').style.display = 'block';
+                    document.getElementById('status-dashboard').innerHTML = 
+                        '<div style="text-align: center; padding: 40px; color: #dc3545;">' +
+                        '<h3>Authentication Required</h3>' +
+                        '<p>Please provide a valid authentication token to view the health status.</p>' +
+                        '</div>';
+                    return;
+                }
+                
                 const data = await response.json();
                 
                 // Hide loading, show dashboard
@@ -644,8 +663,8 @@ data: {"threadId":"conversation-123","runId":"abc-456"}`;
                 }
                 
                 updateSubsystemCard('azure-openai-card', 'Azure OpenAI', azureOpenAIStatus, {
-                    'Endpoint': azureOpenAIStatus.endpoint_configured ? '✓ Configured' : '✗ Missing (LLM_ENDPOINT)',
-                    'API Key': azureOpenAIStatus.api_key_configured ? '✓ Configured' : '✗ Missing (LLM_KEY)',
+                    'Endpoint': azureOpenAIStatus.endpoint_configured ? 'Configured' : 'Missing (LLM_ENDPOINT)',
+                    'API Key': azureOpenAIStatus.api_key_configured ? 'Configured' : 'Missing (LLM_KEY)',
                     'Deployment': azureOpenAIStatus.deployment
                 });
                 
@@ -656,8 +675,8 @@ data: {"threadId":"conversation-123","runId":"abc-456"}`;
                 }
                 
                 updateSubsystemCard('embedding-card', 'Embedding Service', embeddingStatus, {
-                    'Base URL': embeddingStatus.base_url_configured ? '✓ Configured' : '✗ Missing (EMBEDDING_BASE_URL)',
-                    'API Key': embeddingStatus.api_key_configured ? '✓ Configured' : '✗ Missing (EMBEDDING_API_KEY)',
+                    'Base URL': embeddingStatus.base_url_configured ? 'Configured' : 'Missing (EMBEDDING_BASE_URL)',
+                    'API Key': embeddingStatus.api_key_configured ? 'Configured' : 'Missing (EMBEDDING_API_KEY)',
                     'Provider': embeddingStatus.provider
                 });
                 
@@ -670,20 +689,63 @@ data: {"threadId":"conversation-123","runId":"abc-456"}`;
                 updateSubsystemCard('database-card', 'Database', databaseStatus, {
                     'Host': databaseStatus.host,
                     'Port': databaseStatus.port,
-                    'Password': databaseStatus.password_configured ? '✓ Configured' : '✗ Missing (DB_PASSWORD)'
+                    'Password': databaseStatus.password_configured ? 'Configured' : 'Missing (DB_PASSWORD)'
                 });
                 
-                // Override Workflow status if configuration is missing
-                const workflowStatus = {...data.subsystems.workflow_config};
-                if (!workflowStatus.nodes_configured || !workflowStatus.edges_configured || !workflowStatus.agents_configured) {
-                    workflowStatus.status = 'DEGRADED';
+                // Update Agent Configuration card
+                const agentStatusUpdate = data.subsystems.agent || {status: 'UP'};
+                
+                updateSubsystemCard('agent-card', 'Agent Config', agentStatusUpdate, {
+                    'Agent ID': data.details.agent.id,
+                    'Agent Name': data.details.agent.name,
+                    'Timeout': data.details.agent.timeout + 's'
+                });
+                
+                // Add Authentication status card (always show, placed first)
+                if (data.authentication) {
+                    const authData = data.authentication;
+                    
+                    // Determine status: UP if enabled AND valid token, otherwise DEGRADED
+                    let authStatusValue = 'DEGRADED';
+                    let authDetails = {};
+                    
+                    if (authData.enabled) {
+                        // Auth is enabled
+                        if (authData.token_provided && authData.token_valid) {
+                            authStatusValue = 'UP';
+                            authDetails = {
+                                'Status': 'Enabled',
+                                'Token': 'Valid',
+                                'User': authData.user || 'Authenticated'
+                            };
+                        } else if (authData.token_provided && !authData.token_valid) {
+                            authStatusValue = 'DEGRADED';
+                            authDetails = {
+                                'Status': 'Enabled',
+                                'Token': 'Invalid or Expired',
+                                'Action': 'Provide valid token'
+                            };
+                        } else {
+                            authStatusValue = 'DEGRADED';
+                            authDetails = {
+                                'Status': 'Enabled',
+                                'Token': 'Not Provided',
+                                'Action': 'Include Authorization header'
+                            };
+                        }
+                    } else {
+                        // Auth is disabled - show as DEGRADED with appropriate message
+                        authStatusValue = 'DEGRADED';
+                        authDetails = {
+                            'Status': 'Disabled',
+                            'Config': 'AUTH_ENABLED=false',
+                            'Info': 'Set AUTH_ENABLED=true to enable'
+                        };
+                    }
+                    
+                    const authStatus = { status: authStatusValue };
+                    updateSubsystemCard('authentication-card', 'Authentication', authStatus, authDetails);
                 }
-                
-                updateSubsystemCard('workflow-card', 'Workflow Config', workflowStatus, {
-                    'Nodes': workflowStatus.nodes_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_NODES)',
-                    'Edges': workflowStatus.edges_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_EDGES)',
-                    'Agents': workflowStatus.agents_configured ? '✓ Configured' : '✗ Missing (WORKFLOW_AGENT_LIST)'
-                });
                 
             } catch (error) {
                 console.error('Error fetching health status:', error);
@@ -752,6 +814,16 @@ data: {"threadId":"conversation-123","runId":"abc-456"}`;
             }).catch(err => {
                 console.error('Failed to copy:', err);
                 copyText.textContent = 'Failed';
+            });
+        }
+
+        // Copy AG-UI command function
+        function copyAguiCommand() {
+            const aguiCommand = document.getElementById('agui-command').textContent;
+            navigator.clipboard.writeText(aguiCommand).then(() => {
+                console.log('AG-UI command copied!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
             });
         }
 

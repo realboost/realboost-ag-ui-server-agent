@@ -1,5 +1,5 @@
 """
-Configuration management for Dynamic Orchestrator
+Configuration management for EY.ai AG-UI Server Agent
 Centralized configuration using Pydantic Settings with environment variable support
 """
  
@@ -15,7 +15,7 @@ PROJECT_ROOT = Path(__file__).parent.parent
 
 
 class ArtConfig(BaseSettings):
-    """Unified ART Orchestrator Configuration"""
+    """EY.ai AG-UI Server Agent Configuration"""
     
     # Application settings
     name: str = Field(default="EY.ai AG-UI Server Agent", description="Application name")
@@ -61,13 +61,9 @@ class ArtConfig(BaseSettings):
     agent_name: str = Field(default="Assistant", description="Agent name")
     agent_description: str = Field(default="AI Assistant", description="Agent description")
     
-    # Orchestrator settings
-    orchestrator_max_concurrent_workflows: int = Field(default=10, description="Maximum concurrent workflows")
-    orchestrator_default_timeout: int = Field(default=300, description="Default workflow timeout in seconds")
-    orchestrator_checkpoint_enabled: bool = Field(default=True, description="Enable checkpoint functionality")
-    orchestrator_checkpoint_interval: int = Field(default=10, description="Checkpoint save interval")
-    orchestrator_checkpoint_storage_path: str = Field(default="./workflow_checkpoints", description="Checkpoint storage path")
-    orchestrator_event_logging_enabled: bool = Field(default=True, description="Enable event logging")
+    # Agent execution settings
+    agent_timeout: int = Field(default=300, description="Agent execution timeout in seconds")
+    agent_event_logging_enabled: bool = Field(default=True, description="Enable event logging")
     
     # A2A settings
     a2a_enabled: bool = Field(default=True, description="Enable A2A communication")
@@ -75,31 +71,7 @@ class ArtConfig(BaseSettings):
     a2a_retry_attempts: int = Field(default=3, description="Number of retry attempts")
     a2a_retry_delay: float = Field(default=1.0, description="Delay between retries in seconds")
     
-    # Workflow settings
-    workflow_nodes: str = Field(default="[]", description="JSON array of workflow nodes", validation_alias="WORKFLOW_NODES")
-    workflow_edges: str = Field(default="[]", description="JSON array of workflow edges", validation_alias="WORKFLOW_EDGES")
-    workflow_agent_list: str = Field(default="[]", description="JSON array of agent configurations", validation_alias="AGENT_LIST")
-    
-    # Summarizer settings
-    summarizer_system_prompt_template: str = Field(
-        default="""You are a specialized summarizer agent. Your role is to take multiple agent responses from a workflow and create a comprehensive, well-structured summary.
 
-Guidelines:
-1. Combine all agent responses into a coherent, unified response
-2. Preserve important details like numbers, calculations, dates, and specific recommendations
-3. Organize the information logically with clear sections
-4. Remove redundancy while maintaining completeness
-5. Format the output to be easily readable
-6. If there are conflicting information between agents, note the discrepancies
-7. Maintain the professional tone and accuracy of the original responses
-
-Input will be multiple agent responses separated by markers. Output should be a single, comprehensive response that incorporates all the valuable information from each agent.""",
-        description="System prompt template for summarizer agent"
-    )
-    summarizer_agent_description: str = Field(
-        default="Specialized agent for summarizing multiple agent responses",
-        description="Description of the summarizer agent"
-    )
     
     # Security settings
     security_secret_key: str = Field(default="your-secret-key-change-in-production", description="Application secret key")
@@ -263,21 +235,9 @@ def validate_configuration(config: Optional[ArtConfig] = None) -> Dict[str, Any]
         "agent": {
             "id": config.agent_id,
             "name": config.agent_name,
-            "description": config.agent_description
-        },
-        "orchestrator": {
-            "max_concurrent_workflows": config.orchestrator_max_concurrent_workflows,
-            "checkpoint_enabled": config.orchestrator_checkpoint_enabled,
-            "default_timeout": config.orchestrator_default_timeout
-        },
-        "summarizer": {
-            "agent_description": config.summarizer_agent_description,
-            "system_prompt_configured": bool(config.summarizer_system_prompt_template.strip())
-        },
-        "workflow": {
-            "nodes_configured": config.workflow_nodes != "[]",
-            "edges_configured": config.workflow_edges != "[]",
-            "agents_configured": config.workflow_agent_list != "[]"
+            "description": config.agent_description,
+            "timeout": config.agent_timeout,
+            "event_logging": config.agent_event_logging_enabled
         }
     }
  
@@ -323,7 +283,6 @@ def configure_logging(config: Optional[ArtConfig] = None) -> None:
     logger.info(f"  - Embedding: {'✅' if validation_result['embedding']['base_url_configured'] else '❌'}")
     logger.info(f"  - Database: {'✅' if validation_result['database']['password_configured'] else '❌'}")
     logger.info(f"  - Agent ID: {validation_result['agent']['id']}")
-    logger.info(f"  - Summarizer: {'✅' if validation_result['summarizer']['system_prompt_configured'] else '❌'}")
     logger.info(f"  - Environment: {validation_result['application']['environment']}")
  
  

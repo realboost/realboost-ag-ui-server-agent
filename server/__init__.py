@@ -1,39 +1,17 @@
 """
-Dynamic Orchestrator Server Package
-Contains all server-side components for the Agent Framework orchestrator
+EY.ai AG-UI Server Agent Package
+Simple RAG agent with A2A Protocol and AG-UI streaming support
 """
 
-from .orchestrator_models import (
-    WorkflowDefinition,
-    AgentConfig,
-    TaskConfig,
-    ExecutionConfig,
-    OrchestrationRequest,
-    OrchestrationResponse
-)
-
-from .workflow_orchestrator import (
-    WorkflowExecutor,
-    DynamicOrchestrator
-)
-from .workflow_designer import WorkflowDesigner
-from .agent_factory import AgentFactory
-from .response_summarizer import ResponseSummarizer
-from .checkpoint_manager import CheckpointManager
+from .simple_rag_agent import SimpleRAGAgent
+from .a2a_agent_executor import OrchestratorAgentExecutor
+from .config import get_config, ArtConfig
 from .card_factory import CardFactory
 
 __all__ = [
-    "WorkflowDefinition",
-    "AgentConfig", 
-    "TaskConfig",
-    "ExecutionConfig",
-    "OrchestrationRequest",
-    "OrchestrationResponse",
-    "WorkflowDesigner",
-    "AgentFactory",
-    "WorkflowExecutor",
-    "DynamicOrchestrator",
-    "ResponseSummarizer",
-    "CheckpointManager",
+    "SimpleRAGAgent",
+    "OrchestratorAgentExecutor",
+    "get_config",
+    "ArtConfig",
     "CardFactory"
 ]

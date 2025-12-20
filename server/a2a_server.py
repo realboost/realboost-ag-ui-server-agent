@@ -30,7 +30,7 @@ from a2a.server.tasks import InMemoryTaskStore
 from .card_factory import CardFactory
 from .a2a_agent_executor import OrchestratorAgentExecutor
 from .config import get_config, validate_configuration
-from .agui_endpoint import get_agent_info
+from .agui_simple import add_agui_endpoint, get_agui_info
 
 logger = logging.getLogger(__name__)
 
@@ -80,19 +80,9 @@ def get_health_status() -> Dict[str, Any]:
     # Check Database status
     database_status = "UP" if validation['database']['password_configured'] else "DEGRADED"
     
-    # Check Workflow Configuration status
-    workflow_status = "UP" if (
-        validation['workflow']['nodes_configured'] and 
-        validation['workflow']['edges_configured'] and 
-        validation['workflow']['agents_configured']
-    ) else "DEGRADED"
-    
-    # Determine overall status - UP only if all critical systems are UP
-    # Azure OpenAI and Workflow are considered critical for orchestration
-    overall_status = "UP" if (
-        azure_openai_status == "UP" and 
-        workflow_status == "UP"
-    ) else "DEGRADED"
+    # Determine overall status - UP only if critical systems are UP
+    # Azure OpenAI is considered critical for the RAG agent
+    overall_status = "UP" if azure_openai_status == "UP" else "DEGRADED"
     
     return {
         "status": overall_status,
@@ -119,11 +109,11 @@ def get_health_status() -> Dict[str, Any]:
                 "port": validation['database']['port'],
                 "password_configured": validation['database']['password_configured']
             },
-            "workflow_config": {
-                "status": workflow_status,
-                "nodes_configured": validation['workflow']['nodes_configured'],
-                "edges_configured": validation['workflow']['edges_configured'],
-                "agents_configured": validation['workflow']['agents_configured']
+            "agent": {
+                "status": "UP",
+                "id": validation['agent']['id'],
+                "name": validation['agent']['name'],
+                "timeout": validation['agent']['timeout']
             }
         }
     }
@@ -133,18 +123,18 @@ async def health_handler(request):
     """Handle /health endpoint with JSON status response"""
     health_status = get_health_status()
     
-    # Add Agent endpoint information
-    agent_info = get_agent_info()
+    # Add AG-UI endpoint information
+    agui_info = get_agui_info()
     health_status["endpoints"] = {
         "a2a": {
             "invoke": "/invoke",
             "tasks": "/tasks/{task_id}",
             "agent_card": "/.well-known/agent-card.json"
         },
-        "agent": {
-            "available": agent_info["available"],
-            "path": agent_info["endpoint"],
-            "protocol": agent_info["protocol"]
+        "agui": {
+            "available": agui_info["available"],
+            "path": agui_info["endpoint"],
+            "protocol": agui_info["protocol"]
         },
         "utility": {
             "health": "/health",
@@ -172,7 +162,7 @@ async def execute_orchestrator_task(task_id: str, message_text: str, task_store,
     from a2a.server.agent_execution import RequestContext
     from a2a.server.events import EventQueue
     from .a2a_agent_executor import OrchestratorAgentExecutor
-    from .workflow_orchestrator import DynamicOrchestrator
+    from .simple_rag_agent import SimpleRAGAgent
     from agent_framework import ChatAgent
     from agent_framework.azure import AzureOpenAIChatClient
     from azure.identity import DefaultAzureCredential
@@ -182,54 +172,13 @@ async def execute_orchestrator_task(task_id: str, message_text: str, task_store,
     try:
         logger.info(f"🎬 Executing task {task_id} with message: '{message_text[:100]}...'")
         
-        # Check if workflow is configured
-        workflow_configured = (
-            config.workflow_nodes != "[]" and 
-            config.workflow_edges != "[]" and 
-            config.workflow_agent_list != "[]"
-        )
+        # Use simple RAG agent
+        logger.info("🤖 Using SimpleRAGAgent for task execution")
         
-        result_text = ""
-        
-        if workflow_configured:
-            # Use orchestrator for workflow execution
-            logger.info("🔄 Workflow configured - using DynamicOrchestrator")
-            orchestrator = DynamicOrchestrator()
-            result = await orchestrator.execute_workflow_with_input(message_text)
-            
-            if hasattr(result, 'result'):
-                result_text = result.result
-            else:
-                result_text = str(result)
-        else:
-            # Fallback to direct LLM response
-            logger.info("💬 No workflow configured - using direct LLM response")
-            
-            # Check if LLM is configured
-            if config.llm_endpoint and config.llm_key:
-                try:
-                    # Use Azure OpenAI directly
-                    chat_client = AzureOpenAIChatClient(
-                        endpoint=config.llm_endpoint,
-                        api_key=config.llm_key,
-                        api_version=config.llm_version,
-                        deployment_name=config.llm_deployment_name
-                    )
-                    
-                    agent = ChatAgent(
-                        chat_client=chat_client,
-                        name="orchestrator_assistant",
-                        instructions="You are an intelligent AI assistant. Provide helpful, accurate responses."
-                    )
-                    
-                    response = await agent.run(message_text)
-                    result_text = response.text if hasattr(response, 'text') else str(response)
-                    
-                except Exception as llm_error:
-                    logger.error(f"❌ LLM execution failed: {llm_error}")
-                    result_text = f"I apologize, but I encountered an error processing your request: {str(llm_error)}\n\nPlease ensure Azure OpenAI credentials are configured correctly."
-            else:
-                result_text = "I apologize, but the orchestrator is not fully configured yet. Please set up either:\n1. Workflow configuration (WORKFLOW_NODES, WORKFLOW_EDGES, WORKFLOW_AGENT_LIST), or\n2. Azure OpenAI configuration (LLM_ENDPOINT, LLM_KEY)\n\nCheck the status dashboard at / for configuration details."
+        # Use SimpleRAGAgent
+        agent = SimpleRAGAgent()
+        messages = [{"role": "user", "content": message_text}]
+        result_text = await agent.generate_response(messages)
         
         # Update task with result
         task = await task_store.get(task_id)
@@ -1119,16 +1068,16 @@ def create_a2a_fastapi_app() -> Starlette:
     favicon_route = Route("/favicon.ico", favicon_handler, methods=["GET"])
     favicon_svg_route = Route("/favicon.svg", favicon_handler, methods=["GET"])
     
-    # Add Agent endpoint directly as a Starlette route (POST and OPTIONS for CORS)
+    # Add AG-UI endpoint directly as a Starlette route (POST and OPTIONS for CORS)
     try:
-        from .agui_endpoint import agui_handler, agui_options_handler
-        agui_post_route = Route("/agent", agui_handler, methods=["POST"])
-        agui_options_route = Route("/agent", agui_options_handler, methods=["OPTIONS"])
+        from .agui_simple import agui_handler, agui_options_handler
+        agui_post_route = Route("/agui", agui_handler, methods=["POST"])
+        agui_options_route = Route("/agui", agui_options_handler, methods=["OPTIONS"])
         app.routes.insert(2, agui_post_route)  # Insert after A2A routes
         app.routes.insert(3, agui_options_route)  # Add OPTIONS support
-        logger.info("✅ Agent endpoint added at /agent (POST + OPTIONS)")
+        logger.info("✅ AG-UI endpoint added at /agui (POST + OPTIONS)")
     except Exception as e:
-        logger.warning(f"⚠️  Could not add Agent endpoint: {e}")
+        logger.warning(f"⚠️  Could not add AG-UI endpoint: {e}")
     
     # Append non-conflicting routes
     app.routes.append(openapi_route)

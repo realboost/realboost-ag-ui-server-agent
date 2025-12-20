@@ -35,7 +35,7 @@ class TestCardFactory:
         card = factory.create_default_agent_card()
         
         assert isinstance(card, AgentCard)
-        assert card.name == "AI Agent Orchestrator"
+        assert card.name == "EY.ai AG-UI Server Agent"
         assert card.version == "1.0.0"
         assert len(card.skills) > 0
     
