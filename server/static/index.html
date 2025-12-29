@@ -65,7 +65,7 @@
             <span class="separator">›</span>
             <span>Home</span>
           </div>
-          <h1 class="settings-title">EY.ai AG-UI Server Agent</h1>
+          <h1 class="settings-title">AG-UI Server + Agent Framework Agent (Python)</h1>
 
         <!-- Profile Image Section -->
           <div class="profile-image-section">
@@ -603,10 +603,47 @@ make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=112
         // Initialize dynamic content on page load
         document.addEventListener('DOMContentLoaded', updateCurlCommand);
 
+        // Helper function to get authentication token
+        function getAuthToken() {
+            // Try to get token from sessionStorage first
+            let token = sessionStorage.getItem('auth_token');
+            if (token) return token;
+            
+            // Try localStorage as fallback
+            token = localStorage.getItem('auth_token');
+            if (token) return token;
+            
+            // Try to get from cookie
+            const cookieMatch = document.cookie.match(/auth_token=([^;]+)/);
+            if (cookieMatch) return cookieMatch[1];
+            
+            return null;
+        }
+
         // Fetch and display health status
         async function fetchHealthStatus() {
             try {
-                const response = await fetch('/health');
+                // Prepare headers with authentication if token is available
+                const headers = {};
+                const token = getAuthToken();
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+                
+                const response = await fetch('/health', { headers });
+                
+                // Handle authentication errors
+                if (response.status === 401) {
+                    document.getElementById('status-loading').style.display = 'none';
+                    document.getElementById('status-dashboard').style.display = 'block';
+                    document.getElementById('status-dashboard').innerHTML = 
+                        '<div style="text-align: center; padding: 40px; color: #dc3545;">' +
+                        '<h3>Authentication Required</h3>' +
+                        '<p>Please provide a valid authentication token to view the health status.</p>' +
+                        '</div>';
+                    return;
+                }
+                
                 const data = await response.json();
                 
                 // Hide loading, show dashboard
