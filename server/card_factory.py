@@ -82,8 +82,8 @@ class CardFactory:
             base_url = f"http://{host}:{port}"
 
         return AgentCard(
-            name=config.name or "EY.ai AG-UI Server Agent",
-            description=config.description or "EY.ai AG-UI Server Agent with A2A Protocol and AG-UI streaming support powered by Microsoft Agent Framework",
+            name=config.name or "Copilot Server Agent",
+            description=config.description or "Copilot Server Agent with A2A Protocol and AG-UI streaming support powered by Microsoft Agent Framework",
             version=config.version or "1.0.0",
             url=base_url,
             default_input_modes=["text"],

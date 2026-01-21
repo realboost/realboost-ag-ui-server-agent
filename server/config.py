@@ -15,12 +15,12 @@ PROJECT_ROOT = Path(__file__).parent.parent
 
 
 class ArtConfig(BaseSettings):
-    """EY.ai AG-UI Server Agent Configuration"""
+    """Copilot Server Agent Configuration"""
     
     # Application settings
-    name: str = Field(default="EY.ai AG-UI Server Agent", description="Application name")
+    name: str = Field(default="Copilot Server Agent", description="Application name")
     version: str = Field(default="1.0.0", description="Application version")
-    description: str = Field(default="EY.ai AG-UI Server Agent with A2A Protocol and AG-UI streaming support", description="Application description")
+    description: str = Field(default="Copilot Server Agent with A2A Protocol and AG-UI streaming support", description="Application description")
     environment: str = Field(default="development", description="Application environment")
     debug: bool = Field(default=False, description="Debug mode")
     
@@ -61,6 +61,13 @@ class ArtConfig(BaseSettings):
     agent_name: str = Field(default="Assistant", description="Agent name")
     agent_description: str = Field(default="AI Assistant", description="Agent description")
     
+    # Kubernetes service metadata
+    k8s_service_name: str = Field(default="copilot-server-agent", description="Kubernetes service name")
+    k8s_namespace: str = Field(default="default", description="Kubernetes namespace")
+    k8s_app_version: str = Field(default="v1.0.0", description="Application version label")
+    k8s_component: str = Field(default="service", description="Component label")
+    k8s_managed_by: str = Field(default="eya", description="Managed by label")
+    
     # Agent execution settings
     agent_timeout: int = Field(default=300, description="Agent execution timeout in seconds")
     agent_event_logging_enabled: bool = Field(default=True, description="Enable event logging")
@@ -70,6 +77,20 @@ class ArtConfig(BaseSettings):
     a2a_timeout: int = Field(default=30, description="A2A request timeout in seconds")
     a2a_retry_attempts: int = Field(default=3, description="Number of retry attempts")
     a2a_retry_delay: float = Field(default=1.0, description="Delay between retries in seconds")
+    a2a_use_agent_card_url: bool = Field(default=True, description="Use agent card URL for A2A communication")
+    
+    # AgentGateway settings (Nomad-managed gateway on port 15000)
+    gateway_enabled: bool = Field(default=True, description="Enable AgentGateway integration")
+    gateway_url: str = Field(default="http://localhost:15000", description="AgentGateway base URL (Nomad-managed)")
+    gateway_namespace: str = Field(default="default", description="Kubernetes namespace for agents")
+    gateway_discovery_enabled: bool = Field(default=True, description="Enable automatic agent discovery via gateway")
+    gateway_register_on_startup: bool = Field(default=True, description="Auto-register this agent with gateway on startup")
+    gateway_auth_token: Optional[str] = Field(default=None, description="Bearer token for gateway authentication")
+    
+    # Workflow settings
+    workflow_nodes: str = Field(default="[]", description="Workflow nodes JSON")
+    workflow_edges: str = Field(default="[]", description="Workflow edges JSON")
+    workflow_agent_list: str = Field(default="[]", description="Workflow agent list JSON")
     
 
     
@@ -88,6 +109,10 @@ class ArtConfig(BaseSettings):
     log_max_file_size: int = Field(default=10485760, description="Max log file size in bytes (10MB)")
     log_backup_count: int = Field(default=5, description="Number of backup log files")
     
+    # Auth0 Configuration
+    auth0_domain: str = os.getenv("AUTH0_DOMAIN", "realboost.us.auth0.com")
+    auth0_api_audience: str = os.getenv("AUTH0_API_AUDIENCE", "https://realboost.us.auth0.com/api/v2/")
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",
@@ -238,6 +263,10 @@ def validate_configuration(config: Optional[ArtConfig] = None) -> Dict[str, Any]
             "description": config.agent_description,
             "timeout": config.agent_timeout,
             "event_logging": config.agent_event_logging_enabled
+        },
+        "auth0": {
+            "configured": bool(config.auth0_domain and config.auth0_api_audience),
+            "domain": config.auth0_domain
         }
     }
  

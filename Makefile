@@ -4,8 +4,8 @@
 .DEFAULT_GOAL := help
 
 # Variables
-PROJECT_NAME := ey-ai-art-agent-orchestrator
-DOCKER_IMAGE := ey-ai-art-agent-orchestrator
+PROJECT_NAME := copilot-server-agent
+DOCKER_IMAGE := copilot-server-agent
 DOCKER_REGISTRY ?= localhost:5000
 DOCKER_TAG ?= latest
 DOCKER_FULL_IMAGE := $(DOCKER_REGISTRY)/$(DOCKER_IMAGE):$(DOCKER_TAG)
@@ -16,12 +16,12 @@ HOST := 0.0.0.0
 PORT := 5020
 SOURCES := server
 K8S_NAMESPACE ?= default
-K8S_DEPLOYMENT_NAME := ey-art-orchestrator
+K8S_DEPLOYMENT_NAME := copilot-server-agent
 
 # Default target
 help:
 	@echo "═══════════════════════════════════════════════════════════════════════════════"
-	@echo "                    Sample API (Python) - Build Automation"
+	@echo "                 Copilot Server Agent - Build Automation"
 	@echo "═══════════════════════════════════════════════════════════════════════════════"
 	@echo "Available targets:"
 	@echo "  make help             - Show this help message"
@@ -29,7 +29,8 @@ help:
 	@echo "  make venv             - Create virtual environment for project"
 	@echo "  make install          - Install Python dependencies"
 	@echo "  make build            - Build Docker image"
-	@echo "  make run              - Run the FastAPI application locally"
+	@echo "  make run              - Run the FastAPI application locally (stable)"
+	@echo "  make run-reload       - Run with auto-reload (development)"
 	@echo "  make test             - Run unit tests"
 	@echo "  make test-coverage    - Run tests with code coverage report"
 	@echo "  make clean            - Remove Python cache files and artifacts"
@@ -42,10 +43,10 @@ help:
 	@echo "  make k8s-deploy       - Deploy to Kubernetes"
 	@echo "  make k8s-delete       - Delete from Kubernetes"
 	@echo "  make k8s-logs         - View Kubernetes logs"
-	@echo "  make k3d-cluster-create - Check if ey-art-cluster exists"
-	@echo "  make k3d-deploy       - Deploy to ey-art-cluster (requires running cluster)"
+	@echo "  make k3d-cluster-create - Check if copilot-cluster exists"
+	@echo "  make k3d-deploy       - Deploy to copilot-cluster (requires running cluster)"
 	@echo "  make k3d-delete       - Delete from k3d cluster"
-	@echo "  make k3d-cluster-delete - Delete the entire ey-art-cluster"
+	@echo "  make k3d-cluster-delete - Delete the entire copilot-cluster"
 	@echo ""
 	@echo "Environment variables:"
 	@echo "  DOCKER_TAG=$(DOCKER_TAG)"
@@ -90,12 +91,19 @@ info:
 	@echo "🚀 RUN COMMANDS"
 	@echo "────────────────────────────────────────────────────────────────────────────────"
 	@echo "  make run"
-	@echo "    Runs the A2A Orchestrator server locally with uvicorn"
-	@echo "    Requires: Python, uvicorn"
-	@echo "    Features: Auto-reload on code changes (--reload)"
+	@echo "    Runs the A2A Orchestrator server locally (stable mode)"
+	@echo "    Requires: Python"
+	@echo "    Features: Uses Python entry point for reliable startup"
 	@echo "    URL: http://localhost:$(PORT)"
 	@echo "    API: http://localhost:$(PORT)/api"
 	@echo "    Health: http://localhost:$(PORT)/health"
+	@echo "    Stop: Ctrl+C"
+	@echo ""
+	@echo "  make run-reload"
+	@echo "    Runs the server with auto-reload (development mode)"
+	@echo "    Requires: Python, uvicorn"
+	@echo "    Features: Hot-reload on code changes using factory pattern"
+	@echo "    Note: More reliable than direct module import for reload"
 	@echo "    Stop: Ctrl+C"
 	@echo ""
 	@echo "🐳 DOCKER COMMANDS"
@@ -255,12 +263,31 @@ run: check-python
 	@echo "   • API Docs:     http://localhost:$(PORT)/api"
 	@echo "   • Health Check: http://localhost:$(PORT)/health"
 	@echo ""
+	@echo "🔄 Using Python entry point for reliable startup"
+	@echo ""
+	@if [ -d ".venv" ]; then \
+		.venv/bin/python main.py --host $(HOST) --port $(PORT); \
+	else \
+		$(PYTHON) main.py --host $(HOST) --port $(PORT); \
+	fi
+
+run-reload: check-python
+	@echo "🚀 Starting EY.ai AG-UI Agent Server with auto-reload..."
+	@echo "🎯 Microsoft Agent Framework integration"
+	@echo "📍 Development Mode with Hot Reload"
+	@echo "-" | head -c 50
+	@echo ""
+	@echo "🌐 Server will be available at:"
+	@echo "   • Status Page:  http://localhost:$(PORT)/"
+	@echo "   • API Docs:     http://localhost:$(PORT)/api"
+	@echo "   • Health Check: http://localhost:$(PORT)/health"
+	@echo ""
 	@echo "⚡ Auto-reload enabled - server will restart on code changes"
 	@echo ""
 	@if [ -d ".venv" ]; then \
-		.venv/bin/uvicorn server.main:app --host $(HOST) --port $(PORT) --reload; \
+		.venv/bin/uvicorn server.a2a_server:create_a2a_fastapi_app --factory --host $(HOST) --port $(PORT) --reload; \
 	else \
-		uvicorn server.main:app --host $(HOST) --port $(PORT) --reload; \
+		uvicorn server.a2a_server:create_a2a_fastapi_app --factory --host $(HOST) --port $(PORT) --reload; \
 	fi
 
 test: check-python install-dev

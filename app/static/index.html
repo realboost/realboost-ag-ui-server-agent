@@ -23,22 +23,12 @@
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
                 >
-                  <title>EY Logo</title>
-                  <path
-                    d="M4.66653 23.9281H9.98608V20.8391H4.66653V18.4113H10.5507L8.59833 15.0276H0.25415V29.7391H12.0231V26.3554H4.66653V23.9281Z"
-                    fill="#FFFFFF"
-                  ></path>
-                  <path
-                    d="M19.8556 15.0276L17.3567 19.8287L14.864 15.0276H9.9856L15.1256 23.9281V29.7391H19.5245V23.9281L24.6712 15.0276H19.8556Z"
-                    fill="#FFFFFF"
-                  ></path>
-                  <path
-                    d="M29.0832 0L0 10.6147L29.0832 5.47733V0Z"
-                    fill="#FFE600"
-                  ></path></svg
-              ></a>
+                <circle cx="20" cy="20" r="18" stroke="#2563eb" stroke-width="2" fill="none"/>
+                <path d="M20 8 L20 32 M8 20 L32 20" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="3" fill="#2563eb"/>
+              </svg></a>
             </div>
-            <span class="app-title">Sample Python FastAPI</span>
+            <span class="app-title">Copilot Server Agent</span>
           </div>
           <div class="header-actions">
             <div class="user-avatar">
@@ -64,41 +54,39 @@
             <span class="separator">›</span>
             <span>Home</span>
           </div>
-          <h1 class="settings-title">Sample Python FastAPI</h1>
+          <h1 class="settings-title">Copilot Server Agent</h1>
 
         <!-- Profile Image Section -->
           <div class="profile-image-section">
             <img
-              src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"
-              alt="Forest profile"
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80&auto=format&fit=crop"
+              alt="Technology network - AI and connectivity"
               class="profile-image"
             />
-            <button class="image-toggle">
-              <span class="toggle-dot"></span>
-            </button>
           </div>
 
-            <!-- Tech Stack -->
-            <section class="design-section">
-                <div class="section-label">Technology</div>
-                <h3 class="design-title">Built with Python 3.12 and FastAPI</h3>
-                <p class="design-description">
-                    This API is built using FastAPI with modern Python async patterns,
-                    featuring automatic OpenAPI documentation, health monitoring, and RESTful endpoints
-                    for sample entity operations.
-                </p>
-            </section>
-            <br>
-            <!-- API Endpoints -->
+          <!-- Note: Widgets will load here when implemented -->
+          <section class="design-section">
+            <div class="section-label">Technology</div>
+            <h3 class="design-title">Built with Python & Microsoft Agent Framework</h3>
+            <p class="design-description">
+              This server is built using FastAPI with the Microsoft Agent Framework,
+              supporting A2A Protocol for agent-to-agent communication and AG-UI streaming
+              for real-time interactive experiences.
+            </p>
+          </section>
+          <br>
+          
           <section class="personal-info">
             <h2 class="section-title">API Endpoints</h2>
             <p class="section-description">
-              Quick links to explore the API documentation and endpoints.
+              Explore the A2A protocol endpoints, agent cards, and API documentation.
             </p>
 
             <div class="form-group">
               <div class="form-actions">
-                <a href="/swagger" class="btn btn-primary" style="text-decoration: none;">Open Swagger</a>
+                <a href="/api" class="btn btn-primary" style="text-decoration: none;">API Documentation</a>
+                <a href="/health" class="btn btn-secondary" style="text-decoration: none; margin-left: 10px;">Health Status</a>
               </div>
             </div>
           </section>
@@ -108,32 +96,16 @@
         <!-- Footer -->
         <footer>
           <div slot="content">
-            <div style="display: flex; justify-content: space-between">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <img
-                  src="/static/ey-footer.svg"
-                  alt="EY Logo"
-                  style="width: 70px; height: auto"
-                />
+                <span style="font-weight: 600; color: #2563eb;">Copilot Server Agent</span>
               </div>
-              <div
-                style="
-                  display: flex;
-                  justify-content: flex-end;
-                  margin-bottom: 8px;
-                  flex-direction: column;
-                  text-align: right;
-                "
-              >
-                <div style="margin-bottom: 8px">
-                  <a href="#" class="text-link"> Privacy Statement</a>
-                </div>
+              <div style="text-align: right;">
                 <div class="body-3-light">
-                  © 2025 EYGM Limited | All Rights Reserved.
+                  © 2025 All Rights Reserved.
                 </div>
                 <div class="body-3-light mt-5">
-                  Content within this application is confidential and meant for
-                  EY staff and EY clients only.
+                  Powered by Microsoft Agent Framework
                 </div>
               </div>
             </div>

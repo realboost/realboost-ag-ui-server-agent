@@ -2,10 +2,10 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: ey-art-orchestrator-config
+  name: copilot-server-config
   namespace: default
   labels:
-    app: ey-art-orchestrator
+    app: copilot-server-agent
 data:
   # Python configuration
   PYTHONPATH: "/app"

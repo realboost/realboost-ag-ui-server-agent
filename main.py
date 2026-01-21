@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-EY.ai AG-UI Server Agent - A2A Server Entry Point
+Copilot Server Agent - A2A Server Entry Point
 Main entry point for the A2A Protocol v0.3.0 compliant server with AG-UI streaming
 
 """
@@ -21,7 +21,7 @@ def parse_args():
     """Parse command line arguments"""
     config = get_config()
     
-    parser = argparse.ArgumentParser(description="EY.ai AG-UI Server Agent - A2A Server with AG-UI streaming")
+    parser = argparse.ArgumentParser(description="Copilot Server Agent - A2A Server with AG-UI streaming")
     parser.add_argument("--host", default=config.host, help=f"Host to bind to (default: {config.host})")
     parser.add_argument("--port", type=int, default=config.port, help=f"Port to bind to (default: {config.port})")
     parser.add_argument("--debug", action="store_true", default=config.debug, help="Enable debug mode")
@@ -44,7 +44,7 @@ if __name__ == "__main__":
         logging.getLogger().setLevel(log_level)
     
     try:
-        print("🚀 EY.ai AG-UI Agent Server starting")
+        print("🚀 Copilot Agent Server starting")
         print("🎯 A2A Protocol + AG-UI streaming with Microsoft Agent Framework")
         print("-" * 50)
 

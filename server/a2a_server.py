@@ -31,6 +31,9 @@ from .card_factory import CardFactory
 from .a2a_agent_executor import OrchestratorAgentExecutor
 from .config import get_config, validate_configuration
 from .agui_simple import add_agui_endpoint, get_agui_info
+from .orchestrator_service import get_orchestrator_service
+from .orchestrator_routes import orchestrator_routes
+from .auth_middleware import AuthMiddleware
 
 logger = logging.getLogger(__name__)
 
@@ -127,14 +130,18 @@ async def health_handler(request):
     agui_info = get_agui_info()
     health_status["endpoints"] = {
         "a2a": {
-            "invoke": "/invoke",
-            "tasks": "/tasks/{task_id}",
+            "message_send": "/v1/message:send",
+            "tasks": "/v1/tasks/{task_id}",
             "agent_card": "/.well-known/agent-card.json"
         },
         "agui": {
             "available": agui_info["available"],
             "path": agui_info["endpoint"],
             "protocol": agui_info["protocol"]
+        },
+        "orchestrator": {
+            "agents": "/api/orchestrator/agents",
+            "health": "/api/orchestrator/health"
         },
         "utility": {
             "health": "/health",
@@ -147,7 +154,7 @@ async def health_handler(request):
 
 
 async def execute_orchestrator_task(task_id: str, message_text: str, task_store, config):
-    """Execute orchestrator task asynchronously
+    """Execute orchestrator task asynchronously using OrchestratorService
     
     Args:
         task_id: Unique task identifier
@@ -161,24 +168,33 @@ async def execute_orchestrator_task(task_id: str, message_text: str, task_store,
     from a2a.types import TaskStatus, TaskState, TextPart, Artifact
     from a2a.server.agent_execution import RequestContext
     from a2a.server.events import EventQueue
-    from .a2a_agent_executor import OrchestratorAgentExecutor
-    from .simple_rag_agent import SimpleRAGAgent
-    from agent_framework import ChatAgent
-    from agent_framework.azure import AzureOpenAIChatClient
-    from azure.identity import DefaultAzureCredential
     
     logger = logging.getLogger(__name__)
     
     try:
         logger.info(f"🎬 Executing task {task_id} with message: '{message_text[:100]}...'")
         
-        # Use simple RAG agent
-        logger.info("🤖 Using SimpleRAGAgent for task execution")
+        # Get orchestrator service
+        orchestrator = get_orchestrator_service()
         
-        # Use SimpleRAGAgent
-        agent = SimpleRAGAgent()
-        messages = [{"role": "user", "content": message_text}]
-        result_text = await agent.generate_response(messages)
+        # Execute workflow through orchestrator
+        logger.info("🤖 Using OrchestratorService for workflow execution")
+        result = await orchestrator.execute_workflow(
+            input_message=message_text,
+            streaming=False
+        )
+        
+        # Extract result text
+        if hasattr(result, 'result'):
+            result_text = result.result
+        elif hasattr(result, '__iter__') and not isinstance(result, str):
+            # Handle list of messages
+            result_text = "\n\n".join(
+                msg.text if hasattr(msg, 'text') else str(msg)
+                for msg in result
+            )
+        else:
+            result_text = str(result)
         
         # Update task with result
         task = await task_store.get(task_id)
@@ -482,10 +498,11 @@ async def openapi_spec_handler(request):
                     }
                 }
             },
-            "/invoke": {
+            "/v1/message:send": {
                 "post": {
-                    "summary": "Invoke Agent Task",
-                    "description": "Invoke a new agent task according to A2A Protocol v0.3.0",
+                    "summary": "Send Message (A2A Protocol)",
+                    "description": "Send a message to the agent according to A2A Protocol v0.3.0. Creates a task and returns task ID for status tracking.",
+                    "tags": ["A2A Protocol"],
                     "requestBody": {
                         "required": True,
                         "content": {
@@ -493,31 +510,55 @@ async def openapi_spec_handler(request):
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "input": {
-                                            "type": "object",
-                                            "description": "Task input data"
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Message text to send to agent"
                                         },
                                         "context": {
                                             "type": "object",
                                             "description": "Optional context data"
                                         }
                                     },
-                                    "required": ["input"]
+                                    "required": ["message"]
+                                },
+                                "example": {
+                                    "message": "What is quantum computing?",
+                                    "context": {}
                                 }
                             }
                         }
                     },
                     "responses": {
-                        "200": {
-                            "description": "Task created successfully",
+                        "202": {
+                            "description": "Task created and accepted for processing",
                             "content": {
                                 "application/json": {
                                     "schema": {
                                         "type": "object",
                                         "properties": {
-                                            "task_id": {"type": "string"},
-                                            "status": {"type": "string"}
+                                            "task_id": {
+                                                "type": "string",
+                                                "description": "Unique task identifier"
+                                            },
+                                            "task_url": {
+                                                "type": "string",
+                                                "description": "URL to check task status"
+                                            },
+                                            "status": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "state": {
+                                                        "type": "string",
+                                                        "enum": ["running", "completed", "failed"]
+                                                    }
+                                                }
+                                            }
                                         }
+                                    },
+                                    "example": {
+                                        "task_id": "abc-123-def-456",
+                                        "task_url": "http://localhost:5020/v1/tasks/abc-123-def-456",
+                                        "status": {"state": "running"}
                                     }
                                 }
                             }
@@ -525,10 +566,11 @@ async def openapi_spec_handler(request):
                     }
                 }
             },
-            "/tasks/{task_id}": {
+            "/v1/tasks/{task_id}": {
                 "get": {
-                    "summary": "Get Task Status",
-                    "description": "Get the status and result of a task",
+                    "summary": "Get Task Status (A2A Protocol)",
+                    "description": "Get the status and result of a task created via message:send",
+                    "tags": ["A2A Protocol"],
                     "parameters": [
                         {
                             "name": "task_id",
@@ -562,10 +604,11 @@ async def openapi_spec_handler(request):
                     }
                 }
             },
-            "/tasks/{task_id}/cancel": {
+            "/v1/tasks/{task_id}/cancel": {
                 "post": {
-                    "summary": "Cancel Task",
+                    "summary": "Cancel Task (A2A Protocol)",
                     "description": "Cancel a running task",
+                    "tags": ["A2A Protocol"],
                     "parameters": [
                         {
                             "name": "task_id",
@@ -587,11 +630,11 @@ async def openapi_spec_handler(request):
                     }
                 }
             },
-            "/agent": {
+            "/agui": {
                 "post": {
-                    "summary": "Agent Streaming Chat",
-                    "description": "Agent User Interaction protocol endpoint for streaming chat. Compatible with CopilotKit and other AG-UI clients. Integrates with A2A protocol for agent execution.",
-                    "tags": ["AG-UI Protocol"],
+                    "summary": "AG-UI Streaming Chat",
+                    "description": "Agent User Interaction (AG-UI) protocol endpoint for real-time streaming chat using Server-Sent Events (SSE). Compatible with CopilotKit and other AG-UI clients. Supports conversation threading and streaming responses.",
+                    "tags": ["AG-UI Protocol", "Streaming"],
                     "requestBody": {
                         "required": True,
                         "content": {
@@ -679,7 +722,7 @@ async def swagger_handler(request):
     """Handle /api endpoint for Swagger UI documentation"""
     return get_swagger_ui_html(
         openapi_url="/openapi.json",
-        title="EY.ai Agent Framework Orchestrator - API Documentation",
+        title="Copilot Server Agent - API Documentation",
         swagger_favicon_url="/static/favicon.svg"
     )
 
@@ -1046,6 +1089,18 @@ def create_a2a_fastapi_app() -> Starlette:
         allow_headers=["*"],  # Allow all headers
     )
     
+    # Add Auth0 Middleware
+    # Ensure this comes AFTER CORS middleware so OPTIONS requests are handled correctly
+    if config.auth0_domain and config.auth0_api_audience:
+        app.add_middleware(
+            AuthMiddleware,
+            domain=config.auth0_domain,
+            audience=config.auth0_api_audience
+        )
+        logger.info(f"🔒 Auth0 Middleware enabled for domain: {config.auth0_domain}")
+    else:
+        logger.warning("⚠️  Auth0 Middleware NOT enabled - missing config")
+    
     # Mount static files directory
     static_path = Path(__file__).parent / "static"
     if static_path.exists():
@@ -1059,6 +1114,21 @@ def create_a2a_fastapi_app() -> Starlette:
     app.routes.insert(0, invoke_route)
     app.routes.insert(1, tasks_route)
     
+    # Widget profile endpoints
+    async def widgets_profile_handler(request):
+        """Get complete widget profile"""
+        from .widget_profile import get_widget_profile
+        return StarletteJSONResponse(content=get_widget_profile())
+    
+    async def widget_detail_handler(request):
+        """Get specific widget by ID"""
+        from .widget_profile import get_widget_by_id
+        widget_id = request.path_params.get("widget_id")
+        widget = get_widget_by_id(widget_id)
+        if not widget:
+            return StarletteJSONResponse(content={"error": "Widget not found"}, status_code=404)
+        return StarletteJSONResponse(content=widget)
+    
     # Custom utility endpoints
     openapi_route = Route("/openapi.json", openapi_spec_handler, methods=["GET"])
     swagger_route = Route("/api", swagger_handler, methods=["GET"])
@@ -1067,6 +1137,8 @@ def create_a2a_fastapi_app() -> Starlette:
     status_route = Route("/status", root_status_handler, methods=["GET"])
     favicon_route = Route("/favicon.ico", favicon_handler, methods=["GET"])
     favicon_svg_route = Route("/favicon.svg", favicon_handler, methods=["GET"])
+    widgets_profile_route = Route("/api/widgets/profile", widgets_profile_handler, methods=["GET"])
+    widget_detail_route = Route("/api/widgets/{widget_id}", widget_detail_handler, methods=["GET"])
     
     # Add AG-UI endpoint directly as a Starlette route (POST and OPTIONS for CORS)
     try:
@@ -1079,7 +1151,13 @@ def create_a2a_fastapi_app() -> Starlette:
     except Exception as e:
         logger.warning(f"⚠️  Could not add AG-UI endpoint: {e}")
     
+    # Add orchestrator routes
+    for route in orchestrator_routes:
+        app.routes.append(route)
+    
     # Append non-conflicting routes
+    app.routes.append(widgets_profile_route)
+    app.routes.append(widget_detail_route)
     app.routes.append(openapi_route)
     app.routes.append(swagger_route)
     app.routes.append(health_route)
@@ -1089,6 +1167,8 @@ def create_a2a_fastapi_app() -> Starlette:
     # Homepage route "/" should be last to act as catch-all
     app.routes.append(homepage_route)
     
+    logger.info(f"🎨 Widget profile endpoint registered at /api/widgets/profile")
+    
     # Add startup event logging
     @app.on_event("startup")
     async def startup_event():
@@ -1096,13 +1176,34 @@ def create_a2a_fastapi_app() -> Starlette:
         logger.info(f"📡 Environment: {config.environment}")
         logger.info(f"🤖 A2A Agent ID: {config.agent_id}")
         logger.info(f"⚡ A2A Protocol: v0.3.0")
-        logger.info(f"🌐 A2A Endpoints: POST /invoke, GET /tasks/{{task_id}}")
-        logger.info(f"🎨 AG-UI Endpoint: POST /agent (streaming chat)")
+        
+        # Initialize orchestrator service
+        try:
+            orchestrator = get_orchestrator_service()
+            await orchestrator.initialize()
+            logger.info("✅ Orchestrator Service initialized")
+            if config.gateway_enabled:
+                logger.info(f"🌉 AgentGateway: {config.gateway_url}")
+        except Exception as e:
+            logger.warning(f"⚠️ Orchestrator initialization failed: {e}")
+            logger.warning("Continuing without orchestrator")
+        
+        logger.info(f"🌐 A2A Endpoints: POST /v1/message:send, GET /v1/tasks/{{task_id}}")
+        logger.info(f"🎨 AG-UI Endpoint: POST /agui (streaming chat)")
+        logger.info(f"🔧 Orchestrator: GET /api/orchestrator/agents, /api/orchestrator/health")
         logger.info(f"📊 Utility Endpoints: / (status), /api (docs), /health")
     
     @app.on_event("shutdown")
     async def shutdown_event():
         logger.info("👋 Application shutting down...")
+        
+        # Cleanup orchestrator service
+        try:
+            orchestrator = get_orchestrator_service()
+            await orchestrator.shutdown()
+            logger.info("✅ Orchestrator Service shutdown complete")
+        except Exception as e:
+            logger.warning(f"⚠️ Orchestrator shutdown error: {e}")
     
     return app
 

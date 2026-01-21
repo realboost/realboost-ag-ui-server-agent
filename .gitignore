@@ -6,3 +6,5 @@ coverage.xml
 build.log
 /.venv/
 .env
+gateway-config.yaml
+gateway-service.yaml

@@ -3,25 +3,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ey-art-orchestrator
+  name: copilot-server-agent
   namespace: default
   labels:
-    app: ey-art-orchestrator
+    app: copilot-server-agent
     version: v1
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: ey-art-orchestrator
+      app: copilot-server-agent
   template:
     metadata:
       labels:
-        app: ey-art-orchestrator
+        app: copilot-server-agent
         version: v1
     spec:
       containers:
-        - name: orchestrator
-          image: ey-ai-art-agent-orchestrator:latest
+        - name: copilot-server
+          image: copilot-server-agent:latest
           imagePullPolicy: IfNotPresent # Pull from local k3d registry
           ports:
             - containerPort: 8080
@@ -31,7 +31,7 @@ spec:
               value: "/app"
           envFrom:
             - configMapRef:
-                name: ey-art-orchestrator-config
+                name: copilot-server-config
           resources:
             requests:
               memory: "256Mi"
@@ -54,13 +54,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: ey-art-orchestrator-service
+  name: copilot-server-service
   namespace: default
   labels:
-    app: ey-art-orchestrator
+    app: copilot-server-agent
 spec:
   selector:
-    app: ey-art-orchestrator
+    app: copilot-server-agent
   ports:
     - name: http
       port: 8080

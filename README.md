@@ -1,8 +1,8 @@
-# EY.ai AG-UI Server Agent - Microsoft Agent Framework
+# Copilot Server Agent - Microsoft Agent Framework
 
 ## Overview
 
-This repository contains the **EY.ai AG-UI Server Agent**, an **integrated A2A-compliant agent** with **AG-UI streaming server** built on Microsoft Agent Framework. It combines multi-agent workflow orchestration capabilities with real-time streaming chat interfaces for rich interactive agent experiences.
+This repository contains the **Copilot Server Agent**, an **integrated A2A-compliant agent** with **AG-UI streaming server** built on Microsoft Agent Framework. It combines multi-agent workflow orchestration capabilities with real-time streaming chat interfaces for rich interactive agent experiences.
 
 ### Key Capabilities
 
@@ -26,14 +26,14 @@ This repository contains the **EY.ai AG-UI Server Agent**, an **integrated A2A-c
 
 The system follows a modular design with clean separation between workflow orchestration, agent management, API handling, and streaming interfaces.
 
-This server is designed to be deployed on the ART Platform for creating Group CR (Custom Resource). **Before you can deploy and test this server in ART, you must first initialize the platform** by following the setup instructions in the [EY AI ART Runtime](https://github.com/ey-org/ey-ai-art-cli?tab=readme-ov-file#-initialize-the-art-runtime) documentation.
+This server is designed as a generic Copilot SDK backend component that can be integrated with various frontends and orchestration systems.
 
 For more detailed documentation including workflow definitions, API endpoints, AG-UI integration, and advanced features, please see [DETAILS.md](docs/DETAILS.md) and [AG-UI.md](docs/AG-UI.md).
 
 ## Architecture
 
 ### Server Technology
-The EY.ai AG-UI Server Agent uses **Uvicorn**, a lightning-fast ASGI server, to run the FastAPI application. Uvicorn provides:
+The Copilot Server Agent uses **Uvicorn**, a lightning-fast ASGI server, to run the FastAPI application. Uvicorn provides:
 - High performance async request handling
 - Auto-reload during development (watches for file changes)
 - Production-ready performance
@@ -74,88 +74,53 @@ The server configuration:
    
    **Note:** The application will start successfully even without environment variables configured. You can start the server and visit the status page at `http://localhost:5020/` to see which environment variables need to be set for full functionality.
 
-### Setting Up Parameters for Null Platform (Fabric)
+### Setting Up Parameters for Deployment
 
-When deploying to Null Platform (Fabric), you can automatically sync your local environment variables to the platform using the `make params` command. This eliminates the need to manually configure each parameter in the Fabric dashboard.
+When deploying to cloud platforms, you can configure environment variables using platform-specific methods or by syncing from your local .env file.
 
 #### Prerequisites
 
-1. **Install Null Platform CLI**:
-   ```bash
-   npm install -g @nullplatform/cli
-   ```
+For cloud deployment, configure your environment variables according to your platform's requirements:
 
-2. **Get your API Key**:
-   - Go to your App Dashboard at [https://nullplatform.com](https://nullplatform.com)
-   - Click the user profile icon
-   - Click "Copy personal access token"
-
-3. **Export the API Key**:
-   ```bash
-   export NP_TOKEN=<your-token>
-   ```
-
-4. **Get your App NRN** (Null Resource Name):
-   - Go to your Application Dashboard at [https://nullplatform.com](https://nullplatform.com)
-   - Click the **NRN button** to copy your application's NRN
-   - Format: `organization=ID:account=ID:namespace=ID:application=ID`
-   - Add it to your `.env` file:
-     ```bash
-     # Open .env and add your copied NRN:
-     APP_NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211
-     ```
+1. **Azure**: Use Azure App Configuration or Key Vault
+2. **AWS**: Use AWS Systems Manager Parameter Store or Secrets Manager  
+3. **Google Cloud**: Use Google Secret Manager
+4. **Kubernetes**: Use ConfigMaps and Secrets
 
 #### Configure Parameters
 
-Once you have the prerequisites set up and configured your `.env` file with actual values (not just the placeholders from `.env.example`), run:
+Configure your environment variables in a `.env` file:
 
 ```bash
-# Basic usage - reads APP_NRN from .env file
-make params
+# Copy the example configuration
+cp .env.example .env
+
+# Edit .env with your actual values
+nano .env
 ```
 
-Or specify NRN directly (bypasses .env file):
+#### Configuration Best Practices
 
-```bash
-# Option 1: Using NRN variable (cleanest syntax)
-make params NRN=organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211
+When configuring your environment:
 
-# Option 2: Using ARGS variable
-make params ARGS="--nrn organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211"
+1. Never commit `.env` files with real secrets to version control
+2. Use `.env.example` as a template for required variables
+3. Store secrets securely using your platform's secret management
+4. Rotate API keys and credentials regularly
+5. Use different configurations for development, staging, and production
 
-# Option 3: Call script directly
-./scripts/configure-parameters.sh --nrn organization=1234567890:account=9876543210:namespace=1122334455:application=5544332211
-```
-
-**Note**: Replace the example organization/account/namespace/application IDs with your actual NRN copied from the Application Dashboard.
-
-#### What This Does
-
-The `make params` command will:
-
-1. Check if Null Platform CLI is installed
-2. Verify `NP_TOKEN` is set
-3. Check if `.env` file exists (creates from `.env.example` if needed)
-4. Determine the App NRN (from `.env` or command line)
-5. Ask for confirmation before proceeding
-6. Read all parameters from `.env` file
-7. Create/update parameters in Null Platform
-8. Automatically mark sensitive values as secrets (API keys, passwords, etc.)
-
-**Secret Parameters** (automatically marked as secret):
-- `LLM_KEY`
-- `EMBEDDING_API_KEY`
-- `DB_PASSWORD`
-- `PG_PASSWORD`
-- `SECURITY_SECRET_KEY`
-- `NP_TOKEN`
+**Sensitive Parameters** (should be stored securely):
+- `LLM_KEY` - Azure OpenAI API key
+- `EMBEDDING_API_KEY` - Embedding service API key
+- `DB_PASSWORD` - Database password
+- `SECURITY_SECRET_KEY` - Application secret key
 
 #### Verification
 
-After running `make params`, you can:
-1. Verify parameters in the Null Platform dashboard
-2. Deploy your application to Fabric
-3. Parameters will be automatically injected at runtime
+After configuration, verify your setup:
+1. Run `make run` to start the server locally
+2. Visit `http://localhost:5020/health` to check status
+3. Review the status dashboard to ensure all required services are configured
 
 For more details, see the `.env.example` file which contains all available parameters with descriptions.
 
@@ -452,7 +417,7 @@ curl http://localhost:5020/tasks/550e8400-e29b-41d4-a716-446655440000
 
 #### 3. Health Check - `GET /health`
 
-Check the EY.ai AG-UI Server Agent's health and configuration status.
+Check the Copilot Server Agent's health and configuration status.
 
 **Request:**
 ```bash
@@ -632,7 +597,7 @@ result = await coordinator.run("Plan a complex data migration")
 
 #### Minimum Configuration (Direct LLM Mode)
 
-For the EY.ai AG-UI Server Agent to respond with Azure OpenAI:
+For the Copilot Server Agent to respond with Azure OpenAI:
 
 ```bash
 export LLM_ENDPOINT="https://your-resource.openai.azure.com"
@@ -868,10 +833,8 @@ The orchestrator can be deployed to Kubernetes clusters, including local k3d dev
 
 Deploy to a local Kubernetes cluster using k3d.
 
-**Prerequisites**: The `ey-art-cluster` must be running (managed by ART platform).
-
 ```bash
-# Verify ey-art-cluster is running
+# Create k3d cluster
 make k3d-cluster-create
 
 # Build and deploy
